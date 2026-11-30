@@ -222,13 +222,13 @@ class PhysicsEngine {
         // -------------------------------------------------------------------
         // STEP 1: Find nearest path and determine if marble should be on it
         // -------------------------------------------------------------------
-        const pathInfo = this.findBestPath(marble, equations);
+        const pathThreshold = wasOnPath ? this.retainDistance : this.attachDistance;
+        const pathInfo = this.findBestPath(marble, equations, pathThreshold);
 
         // -------------------------------------------------------------------
         // STEP 2: Determine path state (on path, transitioning, or free fall)
         // -------------------------------------------------------------------
-        const pathThreshold = wasOnPath ? this.retainDistance : this.attachDistance;
-        if (pathInfo && pathInfo.distance < pathThreshold) {
+        if (pathInfo) {
             // Close enough to a path
             const shouldAttach = this.shouldAttachToPath(marble, pathInfo);
 
@@ -477,7 +477,7 @@ class PhysicsEngine {
      * Find the nearest path to the marble among all equations
      * @returns {Object|null} Path info with closest point, tangent, normal, distance
      */
-    findBestPath(marble, equations) {
+    findBestPath(marble, equations, distanceLimit = Infinity) {
         let bestInfo = null;
         let bestScore = Infinity;
         const speed = marble.velocity.magnitude();
@@ -487,7 +487,8 @@ class PhysicsEngine {
             if (equation.type === 'inequality') continue;
 
             const info = this.analyzePathAtPoint(marble, equation);
-            if (!info) continue;
+            // A track outside the contact range must not win on stickiness alone.
+            if (!info || !(info.distance < distanceLimit)) continue;
 
             let score = info.distance;
 

@@ -1,9 +1,3 @@
-/**
- * ============================================================================
- * DESMOS-STYLE MATH KEYBOARD
- * ============================================================================
- */
-
 class MathKeyboard {
     constructor(inputElement, options = {}) {
         this.input = inputElement;
@@ -15,6 +9,10 @@ class MathKeyboard {
         this.container = null;
         this.previewElement = null;
         this.keyDefinitions = this.getKeyDefinitions();
+        this.deleteTokens = Object.values(this.keyDefinitions).flat()
+            .map(key => key.value)
+            .filter(value => value.length > 1)
+            .sort((a, b) => b.length - a.length);
 
         this.build();
         this.attachEventListeners();
@@ -51,10 +49,11 @@ class MathKeyboard {
                 { label: 'y', value: 'y', type: 'variable' },
                 { label: 'theta', value: 'theta', type: 'variable' },
                 { label: 't', value: 't', type: 'variable' },
-                { label: 'a', value: 'a', type: 'variable' },
-                { label: 'b', value: 'b', type: 'variable' },
+                { label: 'τ', value: 'tau', name: 'Tau', type: 'constant' },
+                { label: 'φ', value: 'phi', name: 'Phi', type: 'constant' },
                 { label: 'pi', value: 'pi', type: 'constant' },
-                { label: 'e', value: 'e', type: 'constant' }
+                { label: 'e', value: 'e', type: 'constant' },
+                { label: '°', value: 'deg', name: 'Degrees', type: 'constant' }
             ],
             grouping: [
                 { label: '(', value: '(', type: 'grouping' },
@@ -64,7 +63,8 @@ class MathKeyboard {
                 { label: '{', value: '{', type: 'grouping' },
                 { label: '}', value: '}', type: 'grouping' },
                 { label: '|', value: '|', type: 'grouping' },
-                { label: ',', value: ', ', type: 'grouping' }
+                { label: ',', value: ', ', type: 'grouping' },
+                { label: ';', value: '; ', type: 'grouping' }
             ],
             powers: [
                 { label: 'x^2', value: '^2', type: 'power' },
@@ -92,7 +92,8 @@ class MathKeyboard {
                 { label: 'log', value: 'log(', type: 'function' },
                 { label: 'log10', value: 'log10(', type: 'function' },
                 { label: 'log2', value: 'log2(', type: 'function' },
-                { label: 'e^x', value: 'e^', type: 'function' }
+                { label: 'e^x', value: 'e^', type: 'power' },
+                { label: 'exp', value: 'exp(', type: 'function' }
             ],
             utility: [
                 { label: 'min', value: 'min(', type: 'function' },
@@ -102,13 +103,21 @@ class MathKeyboard {
                 { label: 'ceil', value: 'ceil(', type: 'function' },
                 { label: 'round', value: 'round(', type: 'function' },
                 { label: 'step', value: 'step(', type: 'function' },
-                { label: 'sigmoid', value: 'sigmoid(', type: 'function' }
+                { label: 'sigmoid', value: 'sigmoid(', type: 'function' },
+                { label: 'sign', value: 'sign(', type: 'function' },
+                { label: 'mod', value: 'mod(', type: 'function' },
+                { label: 'sinh', value: 'sinh(', type: 'function' },
+                { label: 'cosh', value: 'cosh(', type: 'function' },
+                { label: 'tanh', value: 'tanh(', type: 'function' },
+                { label: 'x(t)', value: 'x(t) = ', name: 'Parametric x equation', type: 'template' },
+                { label: 'y(t)', value: 'y(t) = ', name: 'Parametric y equation', type: 'template' }
             ],
             comparison: [
                 { label: '<', value: ' < ', type: 'operator' },
                 { label: '>', value: ' > ', type: 'operator' },
                 { label: '<=', value: ' <= ', type: 'operator' },
                 { label: '>=', value: ' >= ', type: 'operator' },
+                { label: '==', value: ' == ', type: 'operator' },
                 { label: '!=', value: ' != ', type: 'operator' }
             ]
         };
@@ -127,10 +136,12 @@ class MathKeyboard {
 
         const tabBar = document.createElement('div');
         tabBar.className = 'keyboard-tabs';
+        tabBar.setAttribute('aria-label', 'Math keyboard categories');
 
         [
             { id: 'basic', label: '123' },
             { id: 'functions', label: 'f(x)' },
+            { id: 'symbols', label: 'Symbols' },
             { id: 'advanced', label: 'More' }
         ].forEach((tab, index) => {
             const tabBtn = document.createElement('button');
@@ -138,6 +149,7 @@ class MathKeyboard {
             tabBtn.dataset.panel = tab.id;
             tabBtn.type = 'button';
             tabBtn.textContent = tab.label;
+            tabBtn.setAttribute('aria-pressed', String(index === 0));
             tabBtn.addEventListener('click', () => this.switchPanel(tab.id));
             tabBar.appendChild(tabBtn);
         });
@@ -147,25 +159,21 @@ class MathKeyboard {
         const panels = document.createElement('div');
         panels.className = 'keyboard-panel-container';
 
+        const keys = this.keyDefinitions;
+        const [seven, eight, nine, divide, four, five, six, multiply,
+            one, two, three, minus, zero, decimal, equals, plus] = keys.numbers;
         const basicPanel = this.createPanel('basic', [
-            this.createKeyGroup('Quick', 'equations', 'grid-3'),
-            this.createKeyGroup('Numbers', 'numbers', 'grid-4'),
-            this.createKeyGroup('Variables', 'variables', 'grid-4'),
-            this.createKeyGroup('Brackets', 'grouping', 'grid-4')
+            ...keys.equations, keys.variables[0], ...keys.grouping.slice(0, 2),
+            seven, eight, nine, divide, ...keys.powers.slice(0, 2),
+            four, five, six, multiply, equals, plus,
+            one, two, three, minus, zero, decimal
         ]);
         basicPanel.classList.add('active');
         panels.appendChild(basicPanel);
 
-        panels.appendChild(this.createPanel('functions', [
-            this.createKeyGroup('Powers and roots', 'powers', 'grid-4'),
-            this.createKeyGroup('Trigonometry', 'trig', 'grid-3'),
-            this.createKeyGroup('Log and exp', 'logExp', 'grid-4')
-        ]));
-
-        panels.appendChild(this.createPanel('advanced', [
-            this.createKeyGroup('Compare', 'comparison', 'grid-5'),
-            this.createKeyGroup('Utility', 'utility', 'grid-4')
-        ]));
+        panels.appendChild(this.createPanel('functions', [...keys.powers, ...keys.trig, ...keys.logExp]));
+        panels.appendChild(this.createPanel('symbols', [...keys.variables, ...keys.grouping, ...keys.comparison]));
+        panels.appendChild(this.createPanel('advanced', keys.utility));
 
         this.container.appendChild(panels);
 
@@ -173,16 +181,17 @@ class MathKeyboard {
         actionBar.className = 'keyboard-actions';
 
         [
-            { label: '<', action: 'left', className: 'action-nav' },
-            { label: '>', action: 'right', className: 'action-nav' },
-            { label: 'Backspace', action: 'backspace', className: 'action-delete' },
-            { label: 'Clear', action: 'clear', className: 'action-clear' },
-            { label: 'Plot', action: 'submit', className: 'action-submit' }
+            { label: '←', name: 'Move cursor left', action: 'left' },
+            { label: '→', name: 'Move cursor right', action: 'right' },
+            { label: '⌫', name: 'Backspace', action: 'backspace' },
+            { label: 'Clear', action: 'clear' },
+            { label: 'Plot', action: 'submit' }
         ].forEach((action) => {
             const btn = document.createElement('button');
-            btn.className = 'keyboard-action ' + action.className;
+            btn.className = 'keyboard-action action-' + action.action;
             btn.textContent = action.label;
             btn.type = 'button';
+            if (action.name) btn.setAttribute('aria-label', action.name);
             btn.addEventListener('click', () => this.handleAction(action.action));
             actionBar.appendChild(btn);
         });
@@ -197,83 +206,75 @@ class MathKeyboard {
         }
     }
 
-    createPanel(id, groups) {
+    createPanel(id, keys) {
         const panel = document.createElement('div');
         panel.className = 'keyboard-panel';
         panel.dataset.panel = id;
-        groups.forEach((group) => panel.appendChild(group));
-        return panel;
-    }
-
-    createKeyGroup(title, category, gridClass = '') {
-        const group = document.createElement('div');
-        group.className = 'key-group';
-
-        const titleEl = document.createElement('div');
-        titleEl.className = 'key-group-title';
-        titleEl.textContent = title;
-        group.appendChild(titleEl);
-
-        const container = document.createElement('div');
-        container.className = 'keys-container ' + gridClass;
-
-        this.keyDefinitions[category].forEach((keyDef) => {
+        keys.forEach((keyDef) => {
             const btn = document.createElement('button');
             btn.className = 'keyboard-key key-' + keyDef.type;
+            if (keyDef.label.length > 4) btn.classList.add('long-label');
             btn.textContent = keyDef.label;
             btn.type = 'button';
-            btn.addEventListener('click', () => this.insert(keyDef.value));
-            container.appendChild(btn);
+            if (keyDef.name) btn.setAttribute('aria-label', keyDef.name);
+            btn.addEventListener('click', () => this.insert(keyDef.value, keyDef.type === 'function' ? ')' : ''));
+            panel.appendChild(btn);
         });
-
-        group.appendChild(container);
-        return group;
+        return panel;
     }
 
     switchPanel(panelId) {
         this.container.querySelectorAll('.keyboard-tab').forEach((tab) => {
-            tab.classList.toggle('active', tab.dataset.panel === panelId);
+            const active = tab.dataset.panel === panelId;
+            tab.classList.toggle('active', active);
+            tab.setAttribute('aria-pressed', String(active));
         });
         this.container.querySelectorAll('.keyboard-panel').forEach((panel) => {
             panel.classList.toggle('active', panel.dataset.panel === panelId);
         });
     }
 
-    insert(value) {
+    insert(value, closing = '') {
         const pos = this.input.selectionStart ?? this.input.value.length;
+        const end = this.input.selectionEnd ?? pos;
         const before = this.input.value.slice(0, pos);
-        const after = this.input.value.slice(pos);
-        this.input.value = before + value + after;
+        const after = this.input.value.slice(end);
+        if (value === ')' && pos === end && after.startsWith(')')) {
+            this.input.setSelectionRange(pos + 1, pos + 1);
+            return;
+        }
+        const selection = closing ? this.input.value.slice(pos, end) : '';
+        const inserted = value + selection + closing;
+        if (before.length + inserted.length + after.length > this.input.maxLength) return;
+        this.input.value = before + inserted + after;
 
-        const newPos = pos + value.length;
-        this.input.focus();
+        const newPos = pos + value.length + selection.length + (selection ? closing.length : 0);
         this.input.setSelectionRange(newPos, newPos);
-        this.updatePreview();
+        this.input.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
     handleAction(action) {
         const pos = this.input.selectionStart ?? 0;
+        const end = this.input.selectionEnd ?? pos;
         const value = this.input.value;
 
-        if (action === 'backspace' && pos > 0) {
-            const count = this.getDeleteCount(value, pos);
-            this.input.value = value.slice(0, pos - count) + value.slice(pos);
-            this.input.focus();
-            this.input.setSelectionRange(pos - count, pos - count);
+        if (action === 'backspace' && (pos > 0 || end > pos)) {
+            const count = end > pos ? 0 : this.getDeleteCount(value, pos);
+            const start = pos - count;
+            const after = value[pos - 1] === '(' && value[end] === ')' && end === pos ? end + 1 : end;
+            this.input.value = value.slice(0, start) + value.slice(after);
+            this.input.setSelectionRange(start, start);
         }
 
         if (action === 'clear') {
             this.input.value = '';
-            this.input.focus();
         }
 
         if (action === 'left' && pos > 0) {
-            this.input.focus();
             this.input.setSelectionRange(pos - 1, pos - 1);
         }
 
         if (action === 'right' && pos < value.length) {
-            this.input.focus();
             this.input.setSelectionRange(pos + 1, pos + 1);
         }
 
@@ -281,24 +282,12 @@ class MathKeyboard {
             document.getElementById('addEquationBtn')?.click();
         }
 
-        this.updatePreview();
+        if (this.input.value !== value) this.input.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
     getDeleteCount(value, pos) {
         const before = value.slice(0, pos);
-        const patterns = [
-            /sin\($/, /cos\($/, /tan\($/, /asin\($/, /acos\($/, /atan\($/,
-            /sqrt\($/, /abs\($/, /ln\($/, /log\($/, /log10\($/,
-            /floor\($/, /ceil\($/, /theta$/, /pi$/,
-            / = $/, / < $/, / > $/, / <= $/, / >= $/, / != $/
-        ];
-
-        for (const pattern of patterns) {
-            const match = before.match(pattern);
-            if (match) return match[0].length;
-        }
-
-        return 1;
+        return this.deleteTokens.find(token => before.endsWith(token))?.length ?? 1;
     }
 
     updatePreview() {

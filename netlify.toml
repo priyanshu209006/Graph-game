@@ -1,23 +1,49 @@
-# Netlify configuration for Marbleslides
-
 [build]
-  # Deploy from root directory where all files are located
-  publish = "."
-  
-  # No build command needed - static files only
-  # If you want to use Vite build, uncomment below:
-  # command = "npm run build"
-  # publish = "dist"
+  command = "npm run build"
+  publish = "dist"
 
-# SPA fallback - serve index.html only for non-existent paths
-# force = false means real files (like ads.txt, robots.txt, sitemap.xml) are served directly
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  force = false
+  from = "https://mathmarble.netlify.app/"
+  to = "https://marbleslides.email/"
+  status = 301
+  force = true
 
-# Security headers
+[[redirects]]
+  from = "https://mathmarble.netlify.app/index.html"
+  to = "https://marbleslides.email/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://mathmarble.netlify.app/examples"
+  to = "https://marbleslides.email/examples/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://mathmarble.netlify.app/examples.html"
+  to = "https://marbleslides.email/examples/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://mathmarble.netlify.app/*"
+  to = "https://marbleslides.email/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/examples.html"
+  to = "/examples/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -25,39 +51,13 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# JS and CSS must revalidate (no hashed filenames in a static deploy)
 [[headers]]
-  for = "*.js"
+  for = "/*.js"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
-  for = "*.css"
+  for = "/*.css"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
-
-# Images rarely change — cache aggressively
-[[headers]]
-  for = "*.png"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-# HTML pages should revalidate
-[[headers]]
-  for = "*.html"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-# Sitemap and robots should be fresh
-[[headers]]
-  for = "/sitemap.xml"
-  [headers.values]
-    Content-Type = "application/xml; charset=utf-8"
-    Cache-Control = "public, max-age=86400"
-
-[[headers]]
-  for = "/robots.txt"
-  [headers.values]
-    Content-Type = "text/plain; charset=utf-8"
-    Cache-Control = "public, max-age=86400"
 

@@ -7,7 +7,8 @@ const GAME_MODES = {
         hint: 'Balanced puzzle',
         mission: 'Collect every star with your equations.',
         starRange: [4, 6],
-        patterns: ['scattered', 'clustered', 'linear', 'mixed', 'parabolicArc', 'sineWave', 'diagonal', 'quadrantSpread', 'staircase'],
+        trackPatterns: ['ramp', 'arch', 'bend', 'wave'],
+        targetRadius: 0.3,
         maxEquations: 10,
         marbleCount: 3,
         timer: 0,
@@ -16,10 +17,11 @@ const GAME_MODES = {
     precision: {
         id: 'precision',
         name: 'Precision',
-        hint: 'Win with fewer plots',
-        mission: 'Use clean, intentional equations to collect the stars.',
+        hint: 'Smaller targets',
+        mission: 'Line up your equations with the smaller targets.',
         starRange: [3, 4],
-        patterns: ['linear', 'parabolicArc', 'circleArc', 'vShape', 'diagonal', 'staircase'],
+        trackPatterns: ['arch', 'bend', 'wave'],
+        targetRadius: 0.22,
         maxEquations: 4,
         marbleCount: 2,
         timer: 0,
@@ -31,7 +33,8 @@ const GAME_MODES = {
         hint: '75 second sprint',
         mission: 'Plot fast, launch fast, and beat the timer.',
         starRange: [5, 7],
-        patterns: ['scattered', 'mixed', 'diagonal', 'funnel', 'quadrantSpread', 'sineWave', 'cross'],
+        trackPatterns: ['ramp', 'steep', 'shallow'],
+        targetRadius: 0.3,
         maxEquations: 8,
         marbleCount: 3,
         timer: 75,
@@ -43,7 +46,6 @@ const GAME_MODES = {
         hint: 'Unlimited practice',
         mission: 'Experiment freely and build the smoothest marble path.',
         starRange: [5, 8],
-        patterns: ['scattered', 'clustered', 'linear', 'mixed', 'parabolicArc', 'sineWave', 'circleArc', 'diagonal', 'vShape', 'staircase', 'spiral', 'cross', 'quadrantSpread', 'funnel'],
         maxEquations: Infinity,
         marbleCount: 4,
         timer: 0,
@@ -69,20 +71,35 @@ class Game {
         this.canvas = null;
         this.physics = new PhysicsEngine();
         this.equationParser = new EquationParser();
-        this.equationRenderer = null;
+        this.draftParser = new EquationParser();
+        this.draftEquation = null;
+        this.draftTimer = null;
         this.ui = new UIManager();
 
         this.equations = [];
+        this.undoStack = [];
+        this.redoStack = [];
         this.marbles = [];
         this.stars = [];
+        this.boardPattern = null;
+        this.lastTrackPattern = null;
+        this.zenPattern = 'random';
         this.editingIndex = -1;
         this.starsCollected = 0;
+        this.puzzleRuns = 0;
+        this.bestAttempt = 0;
+        this.lesson = null;
+        this.lessonPack = null;
+        this.hintIndex = 0;
+        this.dailyDate = null;
+        this.dailyLinkArrival = false;
+        this.dailyResult = null;
         this.gameRunning = false;
         this.mode = GAME_MODES.classic;
         this.timerRemaining = 0;
         this.timerInterval = null;
         this.timerStarted = false;
-        this.playerStats = this.loadPlayerStats();
+        this.playerStats = readGameStats();
         this.random = Math.random;
 
         this.canvasWidth = 600;
@@ -92,53 +109,127 @@ class Game {
         this.yMin = -10;
         this.yMax = 10;
 
-        this.marbleStartY = 8; // Start above the visible area
-
         this.setupP5();
-        this.applyStartPosition();
-        this.generatePuzzle();
-        this.ui.updateMode(this.mode, this.getStatsForMode());
+        this.openInitialPuzzle();
+        if (this.lesson?.draft) this.queueEquationPreview(this.lesson.draft);
+        recordGameplayEvent('game_view', this.mode.id);
+        if (this.dailyLinkArrival) recordGameplayEvent('daily_link_view', this.mode.id);
+        this.recordReturn();
     }
 
     setupP5() {
         new p5((p5) => {
+            const container = document.getElementById('gameCanvas');
+            this.sketch = p5;
             p5.setup = () => {
-                // Use clientWidth/clientHeight — immune to CSS transform scaling
-                const container = document.getElementById('gameCanvas');
-                const size = Math.min(container.clientWidth, container.clientHeight, 1040);
+                const getSize = () => Math.max(1, Math.min(container.clientWidth, container.clientHeight, 1040));
+                const size = getSize();
                 this.canvasWidth = size;
                 this.canvasHeight = size;
 
+                p5.pixelDensity(Math.min(2, window.devicePixelRatio || 1));
                 this.canvas = p5.createCanvas(this.canvasWidth, this.canvasHeight);
                 this.canvas.parent('gameCanvas');
-                this.equationRenderer = new EquationRenderer(p5);
-                p5.background(255);
+                p5.noLoop();
+                new ResizeObserver(() => {
+                    const nextSize = getSize();
+                    if (nextSize === this.canvasWidth) return;
+                    this.canvasWidth = nextSize;
+                    this.canvasHeight = nextSize;
+                    p5.resizeCanvas(nextSize, nextSize, true);
+                    this.refreshGraph();
+                }).observe(container);
             };
 
             p5.draw = () => {
                 this.draw(p5);
             };
-
-            p5.windowResized = () => {
-                const container = document.getElementById('gameCanvas');
-                const size = Math.min(container.clientWidth, container.clientHeight, 1040);
-                this.canvasWidth = size;
-                this.canvasHeight = size;
-                p5.resizeCanvas(this.canvasWidth, this.canvasHeight);
-            };
         });
     }
 
-    loadPlayerStats() {
+    openInitialPuzzle() {
+        const params = new URLSearchParams(location.search);
+        const requestedMode = params.get('mode');
+        const requestedLesson = params.get('lesson');
+        let example = params.get('equation');
         try {
-            return JSON.parse(localStorage.getItem('marbleslidesPlayerStats')) || {};
-        } catch (error) {
-            return {};
+            example ||= localStorage.getItem('tryEquation');
+            localStorage.removeItem('tryEquation');
+        } catch {
+            // Examples also work through the URL when storage is unavailable.
+        }
+        if (requestedLesson === 'intro') {
+            this.openLesson(STARTER_PUZZLE);
+            return;
+        }
+        for (const pack of LESSON_PACKS) {
+            const lesson = pack.puzzles.find(puzzle => requestedLesson === `${pack.id}.${puzzle.id}`);
+            if (lesson) {
+                this.openLesson(lesson, pack);
+                return;
+            }
+        }
+        if (requestedMode === 'daily' || params.has('daily')) {
+            if (isDateKey(params.get('daily')) && params.get('daily') <= this.todayKey()) {
+                this.dailyLinkArrival = params.get('from') === 'share';
+                this.openDaily(params.get('daily'), false);
+                return;
+            }
+            this.openDaily(this.todayKey(), false);
+            if (params.has('daily')) this.ui.showFeedback('That date is unavailable. Showing today’s Daily puzzle.', 'info');
+            return;
+        }
+        if (!requestedMode && !example && !this.playerStats.starterDone &&
+            !GAME_STATS_MODES.some(mode => this.playerStats[mode]?.runs)) {
+            this.openLesson(STARTER_PUZZLE, null, false);
+            return;
+        }
+        this.mode = Object.hasOwn(GAME_MODES, requestedMode) ? GAME_MODES[requestedMode] : GAME_MODES.classic;
+        this.startNewPuzzle(true);
+        if (example && example.length <= 500) {
+            this.ui.setEquationInput(example);
+            this.ui.showFeedback('Example ready. Press Plot to add the track.');
         }
     }
 
+    openLesson(lesson, pack = null, updateUrl = true) {
+        this.lesson = lesson;
+        this.lessonPack = pack;
+        this.dailyDate = null;
+        this.mode = { ...PUZZLE_MODE, mission: lesson.prompt, start: lesson.start };
+        this.startNewPuzzle(true);
+        if (updateUrl) this.replacePuzzleUrl(pack ? lessonUrl(pack, lesson) : '/?lesson=intro');
+    }
+
+    openDaily(date, updateUrl = true) {
+        this.lesson = null;
+        this.lessonPack = null;
+        this.dailyDate = date;
+        this.mode = GAME_MODES.daily;
+        if (updateUrl) this.dailyLinkArrival = false;
+        this.startNewPuzzle(true);
+        if (updateUrl) this.replacePuzzleUrl(`/?daily=${date}`);
+    }
+
+    replacePuzzleUrl(url) {
+        history.replaceState(null, '', url);
+    }
+
     savePlayerStats() {
-        localStorage.setItem('marbleslidesPlayerStats', JSON.stringify(this.playerStats));
+        writeGameStats(this.playerStats);
+    }
+
+    recordReturn() {
+        if (!analyticsPreference() || !ANALYTICS_MEASUREMENT_ID) return;
+        const key = 'marbleslidesLastAnalyticsVisit';
+        try {
+            if (localStorage.getItem(key) === utcDateKey(Date.now() - DAY_MS)) {
+                recordGameplayEvent('next_day_return', this.mode.id);
+            }
+            localStorage.setItem(key, this.todayKey());
+        } catch {
+            // Play continues when storage is unavailable.
+        }
     }
 
     getStatsForMode() {
@@ -157,19 +248,34 @@ class Game {
         this.ui.updatePlayerStats(this.getStatsForMode());
     }
 
-    applyStartPosition() {
-        if (this.ui.startX) this.ui.startX.value = this.mode.start.x;
-        if (this.ui.startY) this.ui.startY.value = this.mode.start.y;
+    applyStartPosition(start = this.mode.start) {
+        if (this.ui.startX) this.ui.startX.value = start.x;
+        if (this.ui.startY) this.ui.startY.value = start.y;
+        this.ui.validateCoordinateInput(this.ui.startX);
+        this.ui.validateCoordinateInput(this.ui.startY);
     }
 
     setMode(modeId) {
-        const nextMode = GAME_MODES[modeId] || GAME_MODES.classic;
+        if (modeId === 'daily') {
+            if (this.dailyDate !== this.todayKey()) this.openDaily(this.todayKey());
+            return;
+        }
+        if (!Object.hasOwn(GAME_MODES, modeId)) return;
+        const nextMode = GAME_MODES[modeId];
         if (this.mode.id === nextMode.id) return;
 
+        if (this.lesson === STARTER_PUZZLE) {
+            this.playerStats.starterDone = true;
+            this.savePlayerStats();
+        }
+        this.lesson = null;
+        this.lessonPack = null;
+        this.dailyDate = null;
+        this.dailyLinkArrival = false;
         this.mode = nextMode;
         this.applyStartPosition();
-        this.ui.updateMode(this.mode, this.getStatsForMode());
         this.startNewPuzzle(true);
+        this.replacePuzzleUrl(modeId === 'classic' ? '/?mode=classic' : `/?mode=${modeId}`);
 
         if (this.mode.timer) {
             this.ui.showFeedback(`${this.mode.name} mode — ${this.mode.timer}s timer starts on launch!`, 'info');
@@ -183,14 +289,26 @@ class Game {
         this.gameRunning = false;
         this.marbles = [];
         this.equations = [];
-        this.editingIndex = -1;
+        this.undoStack = [];
+        this.redoStack = [];
+        this.puzzleRuns = 0;
+        this.bestAttempt = 0;
+        this.dailyResult = null;
+        this.hintIndex = 0;
         this.equationParser.resetColorIndex();
-        this.ui.setEditingState(false);
-        this.ui.updateEquationsList(this.equations);
+        this.cancelEditEquation(false);
         this.generatePuzzle();
+        if (this.boardStart) this.applyStartPosition(this.boardStart);
+        else if (this.lesson || this.dailyDate) this.applyStartPosition();
+        this.ui.updateMode(this.mode, this.getStatsForMode());
+        this.ui.showPuzzle(this);
+        this.updateEquationHistory();
+        if (this.lesson?.draft) this.ui.setEquationInput(this.lesson.draft);
+        this.refreshGraph();
 
         if (!silent) {
-            this.ui.showFeedback(`${this.mode.name} puzzle remixed.`, 'info');
+            const fixed = this.lesson || this.dailyDate;
+            this.ui.showFeedback(fixed ? 'Puzzle restarted.' : `${this.mode.name} puzzle remixed.`);
         }
     }
 
@@ -221,6 +339,7 @@ class Game {
                 this.stars.forEach(star => star.collected = false);
                 this.starsCollected = 0;
                 this.ui.updateStats(this.starsCollected, this.stars.length);
+                this.refreshGraph(false);
                 this.ui.showFeedback('⏱️ Time is up! Reset and try again before the clock runs out.', 'error');
             }
         }, 200);
@@ -255,39 +374,104 @@ class Game {
     }
 
     todayKey() {
-        return new Date().toISOString().slice(0, 10);
+        return utcDateKey();
     }
 
-    yesterdayKey() {
-        const date = new Date();
-        date.setDate(date.getDate() - 1);
-        return date.toISOString().slice(0, 10);
+    refreshGraph(invalidateLayer = true) {
+        if (invalidateLayer) this.graphDirty = true;
+        if (this.canvas && !this.sketch.isLooping()) this.sketch.redraw();
+    }
+
+    queueEquationPreview(expression) {
+        clearTimeout(this.draftTimer);
+        const text = expression.trim();
+        if (!text) {
+            this.setDraftEquation(null);
+            return;
+        }
+        this.draftTimer = setTimeout(() => {
+            let draft = null;
+            try {
+                const equation = this.draftParser.parseEquation(text);
+                if (equation.stable && equation.expression !== '') {
+                    equation.color = equation.type === 'inequality' ? '#365a9c28' : '#365a9c';
+                    draft = equation;
+                }
+            } catch {
+                // Incomplete text has no draft curve until it parses.
+            }
+            this.setDraftEquation(draft);
+        }, 140);
+    }
+
+    setDraftEquation(equation) {
+        if (!equation && !this.draftEquation) return;
+        this.draftEquation = equation;
+        this.draftDirty = true;
+        this.ui.showEquationPreview(Boolean(equation));
+        this.refreshGraph(false);
     }
 
     draw(p5) {
-        p5.background(250, 250, 255);
-
-        // Draw grid
-        this.drawGrid(p5);
-
-        // Draw axes
-        this.drawAxes(p5);
-
-        // Draw equations
-        this.equations.forEach(equation => {
-            this.equationRenderer.drawEquation(equation, this.xMin, this.xMax, this.yMin, this.yMax, this.canvasWidth, this.canvasHeight);
-        });
-
-        // Draw stars
+        if (this.graphDirty || !this.graphLayer) this.renderGraphLayer(p5);
+        p5.image(this.graphLayer, 0, 0);
+        if (this.draftEquation) {
+            if (this.draftDirty || this.draftLayer?.width !== this.canvasWidth) this.renderDraftLayer(p5);
+            p5.image(this.draftLayer, 0, 0);
+        }
         this.drawStars(p5);
-
-        // Draw marbles
         this.drawMarbles(p5);
-
-        // Update game state
+        if (!this.marbles.length) this.drawLaunchPoint(p5);
         if (this.gameRunning) {
             this.update();
+        } else {
+            p5.noLoop();
         }
+    }
+
+    renderDraftLayer(p5) {
+        const width = this.canvasWidth;
+        const height = this.canvasHeight;
+        if (!this.draftLayer || this.draftLayer.width !== width) {
+            this.draftLayer?.remove();
+            this.draftLayer = p5.createGraphics(width, height);
+            this.draftLayer.pixelDensity(1);
+        }
+        const layer = this.draftLayer;
+        layer.clear();
+        layer.drawingContext.setLineDash([6, 5]);
+        const renderer = new EquationRenderer(layer, { preview: true });
+        renderer.drawEquation(this.draftEquation, this.xMin, this.xMax, this.yMin, this.yMax, width, height);
+        this.draftDirty = false;
+    }
+
+    renderGraphLayer(p5) {
+        const width = this.canvasWidth;
+        const height = this.canvasHeight;
+        if (!this.graphLayer || this.graphLayer.width !== width || this.graphLayer.height !== height) {
+            this.graphLayer?.remove();
+            this.graphLayer = p5.createGraphics(width, height);
+            this.graphLayer.pixelDensity(p5.pixelDensity());
+        }
+        const layer = this.graphLayer;
+        layer.background(250, 250, 255);
+        this.drawGrid(layer);
+        this.drawAxes(layer);
+        const renderer = new EquationRenderer(layer);
+        this.equations.forEach(equation => {
+            renderer.drawEquation(equation, this.xMin, this.xMax, this.yMin, this.yMax, width, height);
+        });
+        this.graphDirty = false;
+    }
+
+    drawLaunchPoint(p5) {
+        const { x, y } = this.ui.getStartPosition();
+        const screenX = this.mapToScreen(x, this.xMin, this.xMax, 0, this.canvasWidth);
+        const screenY = this.mapToScreen(y, this.yMin, this.yMax, this.canvasHeight, 0);
+        p5.fill(37, 99, 235, 35);
+        p5.stroke(37, 99, 235);
+        p5.strokeWeight(2);
+        p5.circle(screenX, screenY, 14);
     }
 
     drawGrid(p5) {
@@ -327,7 +511,7 @@ class Game {
 
         // X-axis labels
         for (let x = this.xMin; x <= this.xMax; x += 2) {
-            if (x !== 0) {
+            if (x !== 0 && x > this.xMin && x < this.xMax) {
                 const screenX = this.mapToScreen(x, this.xMin, this.xMax, 0, this.canvasWidth);
                 p5.text(x, screenX, yAxisScreen + 15);
             }
@@ -335,7 +519,7 @@ class Game {
 
         // Y-axis labels
         for (let y = this.yMin; y <= this.yMax; y += 2) {
-            if (y !== 0) {
+            if (y !== 0 && y > this.yMin && y < this.yMax) {
                 const screenY = this.mapToScreen(-y, -this.yMax, -this.yMin, 0, this.canvasHeight);
                 p5.text(y, xAxisScreen - 15, screenY);
             }
@@ -358,8 +542,9 @@ class Game {
                 // Draw star shape
                 p5.push();
                 p5.translate(screenX, screenY);
-                p5.rotate(p5.frameCount * 0.02);
-                const starSize = Math.max(15, star.radius * 40); // Minimum size for mobile
+                if (!this.ui.reduceMotion.matches) p5.rotate(p5.frameCount * 0.02);
+                const scale = this.mode.targetRadius ? star.radius / GAME_MODES.classic.targetRadius : 1;
+                const starSize = Math.max(8, Math.min(15, this.canvasWidth / 40)) * scale;
                 this.drawStar(p5, 0, 0, starSize, starSize * 0.5, 5);
                 p5.pop();
             }
@@ -387,18 +572,24 @@ class Game {
             const screenY = this.mapToScreen(-marble.position.y, -this.yMax, -this.yMin, 0, this.canvasHeight);
 
             // Draw trail
-            if (marble.trail.length > 1) {
-                p5.stroke(marble.color);
+            if (!this.ui.reduceMotion.matches && marble.trail.length > 1) {
                 p5.strokeWeight(Math.max(1, this.canvasWidth / 300)); // Responsive trail width
+                const color = p5.color(marble.color);
+                const red = p5.red(color);
+                const green = p5.green(color);
+                const blue = p5.blue(color);
+                const first = marble.trail[0];
+                let previousX = this.mapToScreen(first.x, this.xMin, this.xMax, 0, this.canvasWidth);
+                let previousY = this.mapToScreen(-first.y, -this.yMax, -this.yMin, 0, this.canvasHeight);
                 for (let i = 1; i < marble.trail.length; i++) {
-                    const trailX1 = this.mapToScreen(marble.trail[i - 1].x, this.xMin, this.xMax, 0, this.canvasWidth);
-                    const trailY1 = this.mapToScreen(-marble.trail[i - 1].y, -this.yMax, -this.yMin, 0, this.canvasHeight);
-                    const trailX2 = this.mapToScreen(marble.trail[i].x, this.xMin, this.xMax, 0, this.canvasWidth);
-                    const trailY2 = this.mapToScreen(-marble.trail[i].y, -this.yMax, -this.yMin, 0, this.canvasHeight);
-
+                    const point = marble.trail[i];
+                    const x = this.mapToScreen(point.x, this.xMin, this.xMax, 0, this.canvasWidth);
+                    const y = this.mapToScreen(-point.y, -this.yMax, -this.yMin, 0, this.canvasHeight);
                     const alpha = (i / marble.trail.length) * 100;
-                    p5.stroke(p5.red(marble.color), p5.green(marble.color), p5.blue(marble.color), alpha);
-                    p5.line(trailX1, trailY1, trailX2, trailY2);
+                    p5.stroke(red, green, blue, alpha);
+                    p5.line(previousX, previousY, x, y);
+                    previousX = x;
+                    previousY = y;
                 }
             }
 
@@ -435,6 +626,7 @@ class Game {
             // Handle star collections from physics result
             if (result.starsCollected && result.starsCollected.length > 0) {
                 this.starsCollected += result.starsCollected.length;
+                this.bestAttempt = Math.max(this.bestAttempt, this.starsCollected);
                 this.ui.updateStats(this.starsCollected, this.stars.length);
 
                 if (this.starsCollected === this.stars.length) {
@@ -452,12 +644,9 @@ class Game {
         if (!marblesInBounds && this.marbles.length > 0) {
             this.gameRunning = false;
             if (this.starsCollected < this.stars.length) {
-                // Reset all stars to uncollected when simulation fails
-                this.stars.forEach(star => {
-                    star.collected = false;
-                });
-                this.starsCollected = 0;
-                this.ui.updateStats(this.starsCollected, this.stars.length);
+                // Keep the previous run's star state visible until reset or launch.
+                this.marbles = [];
+                this.ui.showAttempt(this.bestAttempt, this.stars.length);
                 this.ui.showFeedback('Try again! Adjust your equations to collect all stars.', 'info');
             }
         }
@@ -472,6 +661,7 @@ class Game {
         this.gameRunning = false;
         this.clearTimerInterval();
 
+        const firstWin = !GAME_STATS_MODES.some(mode => this.playerStats[mode]?.wins);
         this.updateModeStats((stats) => ({
             ...stats,
             wins: (stats.wins || 0) + 1,
@@ -482,19 +672,78 @@ class Game {
             this.recordDailyWin();
         }
 
-        this.ui.showFeedback(`Solved. Score ${score}. New puzzle when you are ready.`, 'success');
+        if (this.lesson === STARTER_PUZZLE) {
+            this.playerStats.starterDone = true;
+            this.savePlayerStats();
+        }
+        if (firstWin) recordGameplayEvent('first_puzzle_complete', this.mode.id);
+        this.ui.showWin(this, score);
     }
 
     recordDailyWin() {
+        this.dailyResult = { runs: this.puzzleRuns, plots: this.equations.length };
         const today = this.todayKey();
-        if (this.playerStats.lastDailySolved === today) return;
-
-        this.playerStats.dailyStreak = this.playerStats.lastDailySolved === this.yesterdayKey()
-            ? (this.playerStats.dailyStreak || 0) + 1
-            : 1;
-        this.playerStats.lastDailySolved = today;
+        if (this.dailyDate === today && this.playerStats.lastDailySolved !== today) {
+            this.playerStats.dailyStreak = this.playerStats.lastDailySolved === utcDateKey(Date.now() - DAY_MS)
+                ? (this.playerStats.dailyStreak || 0) + 1
+                : 1;
+            this.playerStats.lastDailySolved = today;
+        }
         this.savePlayerStats();
         this.ui.updatePlayerStats(this.getStatsForMode());
+    }
+
+    showHint() {
+        const hints = this.lesson?.hints;
+        if (!hints) return;
+        this.ui.showHint(hints[this.hintIndex], this.hintIndex === hints.length - 1);
+        this.hintIndex = Math.min(this.hintIndex + 1, hints.length - 1);
+    }
+
+    nextLesson() {
+        if (this.lesson === STARTER_PUZZLE) {
+            this.openLesson(LESSON_PACKS[0].puzzles[0], LESSON_PACKS[0]);
+        } else if (this.lessonPack) {
+            const next = this.lessonPack.puzzles[this.lessonPack.puzzles.indexOf(this.lesson) + 1];
+            if (next) this.openLesson(next, this.lessonPack);
+        }
+    }
+
+    shareDaily() {
+        if (!this.dailyDate) return;
+        const url = new URL('/', location.origin);
+        url.search = new URLSearchParams({ daily: this.dailyDate, from: 'share' });
+        const result = this.dailyResult;
+        let text = `Try the Marbleslides Daily puzzle for ${this.dailyDate}.`;
+        if (result) {
+            const runs = `${result.runs} ${result.runs === 1 ? 'run' : 'runs'}`;
+            const plots = `${result.plots} ${result.plots === 1 ? 'equation' : 'equations'}`;
+            text = `I solved Marbleslides Daily ${this.dailyDate} in ${runs} with ${plots}.`;
+        }
+        this.ui.showShare(text, url.href);
+    }
+
+    saveGraph() {
+        if (this.canvas) this.sketch.saveCanvas(this.canvas, 'marbleslides-graph', 'png');
+    }
+
+    rememberEquations() {
+        this.undoStack.push(this.equations.slice());
+        if (this.undoStack.length > 30) this.undoStack.shift();
+        this.redoStack = [];
+    }
+
+    restoreEquations(from, to) {
+        if (!from.length) return;
+        to.push(this.equations.slice());
+        this.equations = from.pop();
+        this.cancelEditEquation(false);
+        this.updateEquationHistory();
+        this.refreshGraph();
+    }
+
+    updateEquationHistory() {
+        this.ui.updateHistory(this.undoStack.length, this.redoStack.length);
     }
 
     addEquation(equationString) {
@@ -512,6 +761,7 @@ class Game {
 
         try {
             const equation = this.equationParser.parseEquation(equationString);
+            this.rememberEquations();
 
             if (isEditing) {
                 const oldEquation = this.equations[this.editingIndex];
@@ -526,7 +776,9 @@ class Game {
             }
 
             this.ui.updateEquationsList(this.equations, this.editingIndex);
+            this.updateEquationHistory();
             this.ui.clearInput();
+            this.refreshGraph();
         } catch (error) {
             this.ui.showFeedback(error.message, 'error');
         }
@@ -534,6 +786,7 @@ class Game {
 
     removeEquation(index) {
         if (index >= 0 && index < this.equations.length) {
+            this.rememberEquations();
             const removed = this.equations.splice(index, 1)[0];
             if (this.editingIndex === index) {
                 this.cancelEditEquation(false);
@@ -541,6 +794,8 @@ class Game {
                 this.editingIndex--;
             }
             this.ui.updateEquationsList(this.equations, this.editingIndex);
+            this.updateEquationHistory();
+            this.refreshGraph();
             this.ui.showFeedback(`Equation removed: ${removed.original}`, 'info');
         }
     }
@@ -571,6 +826,18 @@ class Game {
             return;
         }
 
+        if (this.mode.timer && this.timerStarted && this.timerRemaining <= 0) {
+            this.ui.showFeedback('Reset the timer before launching again.', 'error');
+            return;
+        }
+        const firstLaunch = !GAME_STATS_MODES.some(mode => this.playerStats[mode]?.runs);
+        this.puzzleRuns++;
+        if (firstLaunch) recordGameplayEvent('first_launch', this.mode.id);
+        if (this.dailyLinkArrival && this.mode.id === 'daily' && this.puzzleRuns === 1) {
+            this.dailyLinkArrival = false;
+            recordGameplayEvent('daily_link_launch', this.mode.id);
+        }
+        this.ui.hideWin();
         // Reset stars and collected count for a fresh run
         this.stars.forEach(star => star.collected = false);
         this.starsCollected = 0;
@@ -606,6 +873,7 @@ class Game {
         }
 
         this.gameRunning = true;
+        this.sketch.loop();
         this.startTimer();
         this.updateModeStats((stats) => ({
             ...stats,
@@ -622,33 +890,104 @@ class Game {
         this.stars.forEach(star => star.collected = false);
         this.starsCollected = 0;
         this.ui.updateStats(this.starsCollected, this.stars.length);
+        this.ui.hideWin();
+        this.refreshGraph(false);
         this.ui.showFeedback('Game reset. Ready to launch!', 'info');
     }
 
     generatePuzzle() {
         this.stars = [];
+        this.boardPattern = null;
+        this.boardStart = null;
         this.starsCollected = 0;
         this.resetTimer();
+        if (this.lesson) {
+            this.stars = this.lesson.stars.map(([x, y]) => ({ x, y, radius: 0.3, collected: false }));
+            this.ui.updateStats(0, this.stars.length);
+            return;
+        }
         this.random = this.mode.seeded
-            ? this.createSeededRandom(`${this.mode.id}-${this.todayKey()}`)
+            ? this.createSeededRandom(`${this.mode.id}-${this.dailyDate}`)
             : Math.random;
 
         const [minStars, maxStars] = this.mode.starRange;
         const starCount = minStars + Math.floor(this.random() * (maxStars - minStars + 1));
 
-        // Pick a pattern from the mode's allowed list
-        const patterns = this.mode.patterns;
-        const pattern = patterns[Math.floor(this.random() * patterns.length)];
-
-        this.generateStarPattern(pattern, starCount);
-
-        // Guarantee we hit the star count — fill shortfall with spaced scatter
-        this.fillToCount(starCount);
+        if (this.mode.trackPatterns) {
+            this.generateTrackPuzzle(starCount);
+        } else {
+            const patterns = this.mode.seeded ? this.mode.patterns : Object.keys(ZEN_PATTERNS);
+            const pattern = !this.mode.seeded && this.zenPattern !== 'random'
+                ? this.zenPattern : patterns[Math.floor(this.random() * patterns.length)];
+            if (this.mode.seeded) {
+                this.generateStarPattern(pattern, starCount);
+            } else {
+                this.boardPattern = ZEN_PATTERNS[pattern];
+                this.generateZenStars(pattern, starCount);
+            }
+            this.fillToCount(starCount);
+        }
 
         this.ui.updateStats(this.starsCollected, this.stars.length);
     }
 
     // ── helpers ──────────────────────────────────────────────────────────
+
+    generateTrackPuzzle(starCount) {
+        const choices = this.mode.trackPatterns.filter(id => id !== this.lastTrackPattern);
+        const id = choices[Math.floor(this.random() * choices.length)];
+        this.lastTrackPattern = id;
+        const { label, expression, span: [left, right] } = TRACK_PATTERNS[id];
+        const direction = this.random() < 0.5 ? 1 : -1;
+        const offsets = [-1, 0, 0.5];
+        const offset = offsets[Math.floor(this.random() * offsets.length)];
+        const formula = direction === 1 ? expression : expression.replace(/\bx\b/g, '(-x)');
+        const equation = this.draftParser.parseEquation(`y = ${formula} + (${offset})`);
+        this.boardPattern = label;
+        this.boardStart = { x: this.mode.start.x * direction, y: this.mode.start.y };
+        this.stars = Array.from({ length: starCount }, (_, index) => {
+            const x = direction * (left + (right - left) * index / (starCount - 1));
+            return {
+                x: Math.round(x * 100) / 100,
+                y: Math.round(equation.evaluate(x) * 100) / 100,
+                radius: this.mode.targetRadius,
+                collected: false
+            };
+        });
+    }
+
+    setZenPattern(pattern) {
+        if (this.mode.id !== 'zen' || (pattern !== 'random' && !Object.hasOwn(ZEN_PATTERNS, pattern))) return;
+        this.zenPattern = pattern;
+        this.gameRunning = false;
+        this.marbles = [];
+        this.puzzleRuns = 0;
+        this.bestAttempt = 0;
+        this.generatePuzzle();
+        this.ui.showPuzzle(this);
+        this.refreshGraph(false);
+    }
+
+    generateZenStars(pattern, count) {
+        if (pattern === 'cross') {
+            const cx = this.random() * 2 - 1;
+            const cy = this.random() * 2 - 1;
+            const points = [[-6, 0], [0, 6], [6, 0], [0, -6], [-3, 0], [3, 0], [0, 3], [0, -3]];
+            for (const [x, y] of points.slice(0, count)) this.addStar(cx + x, cy + y);
+        } else if (pattern === 'circleArc' || pattern === 'spiral') {
+            const phase = this.random() * 2 * Math.PI;
+            const spiral = pattern === 'spiral';
+            const sweep = (spiral ? 2.3 : 1.45) * Math.PI;
+            for (let index = 0; index < count; index++) {
+                const fraction = index / (count - 1);
+                const radius = spiral ? 2.1 + fraction * 4.7 : 5.4;
+                const angle = phase + fraction * sweep;
+                this.addStar(radius * Math.cos(angle), radius * Math.sin(angle));
+            }
+        } else {
+            this.generateStarPattern(pattern, count);
+        }
+    }
 
     /** Safe bounds for star placement (1-unit margin from graph edges) */
     get starBounds() {

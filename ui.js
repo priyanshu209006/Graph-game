@@ -30,9 +30,28 @@ class UIManager {
         this.modeGrid = document.getElementById('modeGrid');
         this.startX = document.getElementById('startX');
         this.startY = document.getElementById('startY');
+        this.undoBtn = document.getElementById('undoBtn');
+        this.redoBtn = document.getElementById('redoBtn');
+        this.hintBtn = document.getElementById('hintBtn');
+        this.hintText = document.getElementById('hintText');
+        this.dailyControls = document.getElementById('dailyControls');
+        this.zenControls = document.getElementById('zenControls');
+        this.zenPattern = document.getElementById('zenPattern');
+        this.draftIndicator = document.getElementById('draftIndicator');
+        this.archiveDate = document.getElementById('archiveDate');
+        this.result = document.getElementById('puzzleResult');
+        this.resultText = document.getElementById('resultText');
+        this.solveBadge = document.getElementById('solveBadge');
+        this.resultActions = document.getElementById('resultActions');
+        this.coordsDialog = document.getElementById('coordsDialog');
+        this.archiveDialog = document.getElementById('archiveDialog');
+        this.shareDialog = document.getElementById('shareDialog');
+        this.reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        this.timed = false;
 
         this.feedbackTimeout = null;
         this.setupEventListeners();
+        this.setupPuzzleControls();
     }
 
     setupEventListeners() {
@@ -47,6 +66,9 @@ class UIManager {
         }
 
         if (this.equationInput) {
+            this.equationInput.addEventListener('input', () => {
+                window.game?.queueEquationPreview(this.equationInput.value);
+            });
             this.equationInput.addEventListener('keydown', (event) => {
                 if (event.key === 'Enter') {
                     window.game?.addEquation(this.equationInput.value);
@@ -77,7 +99,67 @@ class UIManager {
 
         [this.startX, this.startY].forEach((input) => {
             if (input) {
-                input.addEventListener('input', () => this.validateCoordinateInput(input));
+                input.addEventListener('input', () => {
+                    this.validateCoordinateInput(input);
+                    window.game?.refreshGraph(false);
+                });
+            }
+        });
+    }
+
+    setupPuzzleControls() {
+        for (const [id, label] of Object.entries(ZEN_PATTERNS)) {
+            this.zenPattern.add(new Option(label, id));
+        }
+        this.zenPattern.addEventListener('change', () => window.game.setZenPattern(this.zenPattern.value));
+        this.undoBtn.addEventListener('click', () => {
+            const game = window.game;
+            game.restoreEquations(game.undoStack, game.redoStack);
+        });
+        this.redoBtn.addEventListener('click', () => {
+            const game = window.game;
+            game.restoreEquations(game.redoStack, game.undoStack);
+        });
+        this.hintBtn.addEventListener('click', () => window.game.showHint());
+        document.getElementById('downloadGraphBtn').addEventListener('click', () => window.game.saveGraph());
+        this.reduceMotion.addEventListener('change', () => window.game?.refreshGraph(false));
+        document.getElementById('shareDailyBtn').addEventListener('click', () => window.game.shareDaily());
+        document.getElementById('nextLessonBtn').addEventListener('click', () => window.game.nextLesson());
+        document.getElementById('resultShareBtn').addEventListener('click', () => window.game.shareDaily());
+        document.getElementById('coordsBtn').addEventListener('click', () => this.coordsDialog.showModal());
+        document.getElementById('archiveBtn').addEventListener('click', () => this.archiveDialog.showModal());
+        document.getElementById('todayBtn').addEventListener('click', () => {
+            this.archiveDialog.close();
+            window.game.openDaily(utcDateKey());
+        });
+        document.getElementById('archiveForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const date = this.archiveDate.value;
+            if (isDateKey(date) && date <= utcDateKey()) {
+                this.archiveDialog.close();
+                window.game.openDaily(date);
+            }
+        });
+        document.getElementById('copyShareBtn').addEventListener('click', async () => {
+            const field = document.getElementById('shareText');
+            const status = document.getElementById('shareStatus');
+            field.select();
+            try {
+                await navigator.clipboard.writeText(field.value);
+                status.textContent = 'Copied.';
+                recordGameplayEvent('daily_share', 'daily');
+            } catch {
+                status.textContent = 'Select and copy the text above.';
+            }
+        });
+        document.getElementById('nativeShareBtn').addEventListener('click', async () => {
+            try {
+                await navigator.share(this.shareData);
+                recordGameplayEvent('daily_share', 'daily');
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    document.getElementById('shareStatus').textContent = 'Use the copy button to share instead.';
+                }
             }
         });
     }
@@ -91,29 +173,118 @@ class UIManager {
     }
 
     getStartPosition() {
-        const x = parseFloat(this.startX?.value) || -8;
-        const y = parseFloat(this.startY?.value) || 8;
+        const x = parseFloat(this.startX.value);
+        const y = parseFloat(this.startY.value);
 
         return {
-            x: Math.max(-10, Math.min(10, x)),
-            y: Math.max(-10, Math.min(10, y))
+            x: Number.isFinite(x) ? Math.max(-10, Math.min(10, x)) : -8,
+            y: Number.isFinite(y) ? Math.max(-10, Math.min(10, y)) : 8
         };
+    }
+
+    setEquationInput(value) {
+        this.equationInput.value = value;
+        this.equationInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    showEquationPreview(visible) {
+        this.draftIndicator.hidden = !visible;
+    }
+
+    updateHistory(undoCount, redoCount) {
+        this.undoBtn.disabled = undoCount === 0;
+        this.redoBtn.disabled = redoCount === 0;
+    }
+
+    showPuzzle(game) {
+        const { lesson, lessonPack, dailyDate } = game;
+        this.hideWin();
+        this.hintBtn.hidden = !lesson;
+        this.hintBtn.disabled = false;
+        this.hintBtn.textContent = 'Hint';
+        this.hintText.hidden = true;
+        this.hintText.textContent = '';
+        this.dailyControls.hidden = !dailyDate;
+        this.zenControls.hidden = game.mode.id !== 'zen';
+        this.zenPattern.value = game.zenPattern;
+        this.newPuzzleBtn.textContent = lesson || dailyDate ? 'Restart' : 'New puzzle';
+        if (lesson) {
+            this.activeModeName.textContent = lessonPack ? `${lessonPack.name} · ${lesson.name}` : lesson.name;
+        } else if (game.boardPattern) {
+            this.activeModeName.textContent = `${game.mode.name} · ${game.boardPattern}`;
+        }
+        if (dailyDate) {
+            this.archiveDate.max = utcDateKey();
+            this.archiveDate.value = dailyDate;
+            this.activeModeName.textContent = `Daily · ${dailyDate}`;
+            this.missionTitle.textContent = dailyDate === utcDateKey()
+                ? 'Collect all five stars in today’s shared challenge.'
+                : 'Play this past Daily challenge.';
+        }
+    }
+
+    showHint(hint, finalHint) {
+        this.result.hidden = true;
+        this.hintText.textContent = hint;
+        this.hintText.hidden = false;
+        this.hintBtn.textContent = finalHint ? 'Hint' : 'Next hint';
+    }
+
+    hideWin() {
+        this.result.hidden = true;
+        this.solveBadge.hidden = true;
+        this.resultActions.hidden = true;
+    }
+
+    showAttempt(best, total) {
+        this.resultActions.hidden = true;
+        this.showResult(`Best attempt: ${best} of ${total} stars.`, false);
+    }
+
+    showWin(game, score) {
+        const runs = `${game.puzzleRuns} ${game.puzzleRuns === 1 ? 'run' : 'runs'}`;
+        const plots = `${game.equations.length} ${game.equations.length === 1 ? 'equation' : 'equations'}`;
+        this.clearFeedback();
+        this.showResult(`${score} points · ${runs} · ${plots}`, true);
+        const lastInPack = Boolean(game.lessonPack && game.lessonPack.puzzles.at(-1) === game.lesson);
+        document.getElementById('nextLessonBtn').hidden = !game.lesson || lastInPack;
+        document.getElementById('resultPracticeLink').hidden = !lastInPack;
+        document.getElementById('resultShareBtn').hidden = !game.dailyDate;
+        this.resultActions.hidden = !game.lesson && !game.dailyDate;
+    }
+
+    showResult(message, solved) {
+        this.hintText.hidden = true;
+        this.solveBadge.hidden = !solved;
+        this.resultText.textContent = message;
+        this.result.classList.toggle('solved', solved);
+        this.result.hidden = false;
+    }
+
+    showShare(text, url) {
+        this.shareData = { title: 'Marbleslides Daily', text, url };
+        const field = document.getElementById('shareText');
+        field.value = `${text}\n${url}`;
+        document.getElementById('shareStatus').textContent = '';
+        document.getElementById('nativeShareBtn').hidden = !navigator.share;
+        this.shareDialog.showModal();
     }
 
     showFeedback(message, type = 'info') {
         if (!this.feedback) return;
-
-        if (this.feedbackTimeout) {
-            clearTimeout(this.feedbackTimeout);
-        }
+        clearTimeout(this.feedbackTimeout);
 
         this.feedback.textContent = message;
         this.feedback.className = 'toast ' + type;
 
-        this.feedbackTimeout = setTimeout(() => {
-            this.feedback.className = 'toast';
-            this.feedback.textContent = '';
-        }, type === 'success' ? 5200 : 3200);
+        this.feedbackTimeout = setTimeout(() => this.clearFeedback(), 3200);
+    }
+
+    clearFeedback() {
+        clearTimeout(this.feedbackTimeout);
+        this.feedbackTimeout = null;
+        this.feedback.className = 'toast';
+        this.feedback.textContent = '';
     }
 
     updateEquationsList(equations, editingIndex = -1) {
@@ -178,10 +349,9 @@ class UIManager {
         }
 
         if (isEditing && this.equationInput) {
-            this.equationInput.value = equation;
+            this.setEquationInput(equation);
             this.equationInput.focus();
             this.equationInput.select();
-            window.mathKeyboard?.updatePreview();
         }
     }
 
@@ -206,8 +376,11 @@ class UIManager {
 
         document.querySelectorAll('[data-mode]').forEach((button) => {
             button.classList.toggle('active', button.dataset.mode === mode.id);
+            button.setAttribute('aria-pressed', String(button.dataset.mode === mode.id));
         });
 
+        this.timed = Boolean(mode.timer);
+        this.timerReadout.closest('.timer-chip').hidden = !this.timed;
         this.updateTimer(mode.timer);
         this.updatePlayerStats(playerStats);
     }
@@ -227,7 +400,7 @@ class UIManager {
             return;
         }
 
-        if (seconds === 0 && (!window.game || !window.game.mode || !window.game.mode.timer)) {
+        if (seconds === 0 && !this.timed) {
             this.timerReadout.textContent = 'No timer';
             this.timerReadout.closest('.timer-chip')?.classList.remove('timer-urgent', 'timer-active');
             return;
@@ -251,8 +424,7 @@ class UIManager {
 
     clearInput() {
         if (this.equationInput) {
-            this.equationInput.value = '';
-            window.mathKeyboard?.updatePreview();
+            this.setEquationInput('');
         }
     }
 

@@ -4,10 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/site.mjs --serve",
+    "build": "node scripts/site.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "node scripts/site.mjs --serve --dist"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

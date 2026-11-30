@@ -20,9 +20,10 @@ class EquationParser {
             'min', 'max', 'clamp', 'root', 'nthroot', 'log10', 'log2',
             'logBase', 'naturalLog', 'heaviside', 'step', 'sigmoid'
         ];
+        this.scopeBindings = this.createScopeBindings();
     }
 
-    createScope(values = {}) {
+    createScopeBindings() {
         return {
             pi: Math.PI,
             tau: Math.PI * 2,
@@ -37,6 +38,8 @@ class EquationParser {
             asec: (x) => Math.acos(1 / x),
             acsc: (x) => Math.asin(1 / x),
             acot: (x) => Math.atan(1 / x),
+            log: (baseOrValue, value) => value === undefined
+                ? Math.log(baseOrValue) / Math.log(10) : Math.log(value) / Math.log(baseOrValue),
             log10: (x) => Math.log10(x),
             log2: (x) => Math.log2(x),
             logBase: (x, base) => Math.log(x) / Math.log(base),
@@ -46,9 +49,41 @@ class EquationParser {
             clamp: (x, min, max) => Math.min(Math.max(x, min), max),
             heaviside: (x) => x < 0 ? 0 : (x > 0 ? 1 : 0.5),
             step: (x) => x < 0 ? 0 : 1,
-            sigmoid: (x) => 1 / (1 + Math.exp(-x)),
-            ...values
+            sigmoid: (x) => 1 / (1 + Math.exp(-x))
         };
+    }
+
+    createScope(values = {}) {
+        return { ...this.scopeBindings, ...values };
+    }
+
+    createEvaluator(node, compiled, firstVariable, secondVariable) {
+        let stable = true;
+        node.traverse(child => {
+            if (child.isFunctionNode) {
+                stable &&= child.fn.isSymbolNode && this.mathFunctions.includes(child.fn.name);
+            } else {
+                stable &&= child.isOperatorNode || child.isParenthesisNode || child.isConstantNode || child.isSymbolNode;
+            }
+        });
+        // Ordinary graph functions only read their scope. Expressions with assignments,
+        // unknown functions or other node types continue to receive a fresh scope.
+        const sharedScope = stable ? new Map(Object.entries(this.scopeBindings)) : null;
+        const evaluate = (first, second) => {
+            try {
+                if (sharedScope) {
+                    sharedScope.set(firstVariable, first);
+                    if (secondVariable) sharedScope.set(secondVariable, second);
+                    return compiled.evaluate(sharedScope);
+                }
+                const scope = this.createScope({ [firstVariable]: first });
+                if (secondVariable) scope[secondVariable] = second;
+                return compiled.evaluate(scope);
+            } catch {
+                return NaN;
+            }
+        };
+        return { evaluate, stable };
     }
 
     nthRoot(n, x) {
@@ -103,13 +138,15 @@ class EquationParser {
         const lower = clean.toLowerCase();
 
         // Check for polar equations (r = ..., uses θ or theta)
-        if (lower.startsWith('r=') && (clean.includes('θ') || lower.includes('theta'))) {
+        if (lower.startsWith('r=')) {
             return 'polar';
         }
 
         // Check for parametric equations (x = f(t), y = g(t) or x(t) = ..., y(t) = ...)
-        if ((clean.includes('x(t)') || clean.includes('y(t)')) ||
-            (clean.includes(',') && clean.includes('t') && !clean.includes('theta'))) {
+        const parts = this.splitParametric(equation);
+        if (/^[xy]\s*\(\s*t\s*\)\s*=/i.test(equation) ||
+            (parts.length === 2 && /^[xy]\s*=/i.test(parts[1])) ||
+            (parts.length === 2 && parts.every(part => /\bt\b/i.test(part)))) {
             return 'parametric';
         }
 
@@ -180,13 +217,6 @@ class EquationParser {
         const expr = math.parse(cleanEquation);
         const compiled = expr.compile();
 
-        // Test evaluation
-        try {
-            const testResult = compiled.evaluate(this.createScope({ x: 0 }));
-        } catch (e) {
-            // Some functions may not work at x=0, that's ok
-        }
-
         return {
             original: equationString,
             expression: cleanEquation,
@@ -194,13 +224,7 @@ class EquationParser {
             parser: this,
             color: this.getNextColor(),
             type: 'explicit_y',
-            evaluate: function (x) {
-                try {
-                    return this.compiled.evaluate(this.parser.createScope({ x: x }));
-                } catch (error) {
-                    return NaN;
-                }
-            },
+            ...this.createEvaluator(expr, compiled, 'x'),
             getPoints: function (xMin, xMax, step = 0.1) {
                 const points = [];
                 for (let x = xMin; x <= xMax; x += step) {
@@ -234,13 +258,7 @@ class EquationParser {
             parser: this,
             color: this.getNextColor(),
             type: 'explicit_x',
-            evaluate: function (y) {
-                try {
-                    return this.compiled.evaluate(this.parser.createScope({ y: y }));
-                } catch (error) {
-                    return NaN;
-                }
-            },
+            ...this.createEvaluator(expr, compiled, 'y'),
             getPoints: function (yMin, yMax, step = 0.1) {
                 const points = [];
                 for (let y = yMin; y <= yMax; y += step) {
@@ -270,6 +288,7 @@ class EquationParser {
             value: value,
             color: this.getNextColor(),
             type: 'constant_x',
+            stable: true,
             evaluate: function (y) {
                 return this.value;
             },
@@ -299,6 +318,7 @@ class EquationParser {
             value: value,
             color: this.getNextColor(),
             type: 'constant_y',
+            stable: true,
             evaluate: function (x) {
                 return this.value;
             },
@@ -336,13 +356,7 @@ class EquationParser {
             parser: this,
             color: this.getNextColor(),
             type: 'implicit',
-            evaluate: function (x, y) {
-                try {
-                    return this.compiled.evaluate(this.parser.createScope({ x: x, y: y }));
-                } catch (error) {
-                    return NaN;
-                }
-            },
+            ...this.createEvaluator(expr, compiled, 'x', 'y'),
             getPoints: function (xMin, xMax, yMin, yMax, resolution = 100) {
                 const points = [];
                 const xStep = (xMax - xMin) / resolution;
@@ -430,13 +444,7 @@ class EquationParser {
             parser: this,
             color: this.getNextColor(),
             type: 'polar',
-            evaluate: function (theta) {
-                try {
-                    return this.compiled.evaluate(this.parser.createScope({ theta: theta }));
-                } catch (error) {
-                    return NaN;
-                }
-            },
+            ...this.createEvaluator(expr, compiled, 'theta'),
             getPoints: function (thetaMin = 0, thetaMax = 4 * Math.PI, step = 0.02) {
                 const points = [];
                 for (let theta = thetaMin; theta <= thetaMax; theta += step) {
@@ -455,36 +463,39 @@ class EquationParser {
         };
     }
 
-    parseParametric(equationString) {
-        let cleanEquation = equationString.trim();
+    splitParametric(equation) {
+        const parts = [];
+        let depth = 0;
+        let start = 0;
+        for (let i = 0; i < equation.length; i++) {
+            const char = equation[i];
+            if (char === '(' || char === '[') depth++;
+            if (char === ')' || char === ']') depth--;
+            if (depth === 0 && (char === ',' || char === ';')) {
+                parts.push(equation.slice(start, i).trim());
+                start = i + 1;
+            }
+        }
+        parts.push(equation.slice(start).trim());
+        return parts;
+    }
 
-        // Split by comma or semicolon
-        let parts = cleanEquation.split(/[,;]/);
+    parseParametric(equationString) {
+        const parts = this.splitParametric(equationString);
 
         if (parts.length !== 2) {
             throw new Error('Parametric equation must have two parts: x = f(t), y = g(t)');
         }
 
-        let xPart = parts[0].trim();
-        let yPart = parts[1].trim();
-
-        // Remove 'x =' and 'y =' prefixes
-        if (xPart.toLowerCase().startsWith('x=') || xPart.toLowerCase().startsWith('x =') ||
-            xPart.toLowerCase().startsWith('x(t)=') || xPart.toLowerCase().startsWith('x(t) =')) {
-            xPart = xPart.substring(xPart.indexOf('=') + 1).trim();
-        }
-        if (yPart.toLowerCase().startsWith('y=') || yPart.toLowerCase().startsWith('y =') ||
-            yPart.toLowerCase().startsWith('y(t)=') || yPart.toLowerCase().startsWith('y(t) =')) {
-            yPart = yPart.substring(yPart.indexOf('=') + 1).trim();
-        }
-
-        xPart = this.preprocessAdvancedEquation(xPart);
-        yPart = this.preprocessAdvancedEquation(yPart);
+        const xPart = this.preprocessAdvancedEquation(parts[0].replace(/^x\s*(?:\(\s*t\s*\))?\s*=\s*/i, ''));
+        const yPart = this.preprocessAdvancedEquation(parts[1].replace(/^y\s*(?:\(\s*t\s*\))?\s*=\s*/i, ''));
 
         const xExpr = math.parse(xPart);
         const yExpr = math.parse(yPart);
         const xCompiled = xExpr.compile();
         const yCompiled = yExpr.compile();
+        const xEvaluator = this.createEvaluator(xExpr, xCompiled, 't');
+        const yEvaluator = this.createEvaluator(yExpr, yCompiled, 't');
 
         return {
             original: equationString,
@@ -495,20 +506,9 @@ class EquationParser {
             parser: this,
             color: this.getNextColor(),
             type: 'parametric',
-            evaluateX: function (t) {
-                try {
-                    return this.xCompiled.evaluate(this.parser.createScope({ t: t }));
-                } catch (error) {
-                    return NaN;
-                }
-            },
-            evaluateY: function (t) {
-                try {
-                    return this.yCompiled.evaluate(this.parser.createScope({ t: t }));
-                } catch (error) {
-                    return NaN;
-                }
-            },
+            stable: xEvaluator.stable && yEvaluator.stable,
+            evaluateX: xEvaluator.evaluate,
+            evaluateY: yEvaluator.evaluate,
             getPoints: function (tMin = 0, tMax = 2 * Math.PI, step = 0.02) {
                 const points = [];
                 for (let t = tMin; t <= tMax; t += step) {
@@ -555,6 +555,7 @@ class EquationParser {
         const expression = `(${leftSide}) - (${rightSide})`;
         const expr = math.parse(expression);
         const compiled = expr.compile();
+        const evaluator = this.createEvaluator(expr, compiled, 'x', 'y');
 
         return {
             original: equationString,
@@ -564,9 +565,10 @@ class EquationParser {
             parser: this,
             color: this.getNextColor() + '40', // Semi-transparent for regions
             type: 'inequality',
+            stable: evaluator.stable,
             evaluate: function (x, y) {
                 try {
-                    const diff = this.compiled.evaluate(this.parser.createScope({ x: x, y: y }));
+                    const diff = evaluator.evaluate(x, y);
                     switch (this.operator) {
                         case '>=': return diff >= 0;
                         case '<=': return diff <= 0;
@@ -619,6 +621,7 @@ class EquationParser {
             expression = this.preprocessAdvancedEquation(expression);
             const expr = math.parse(expression);
             const compiled = expr.compile();
+            const { evaluate, stable } = this.createEvaluator(expr, compiled, 'x');
 
             return {
                 original: equationString,
@@ -628,13 +631,10 @@ class EquationParser {
                 parser: this,
                 color: this.getNextColor(),
                 type: 'piecewise',
+                stable,
                 evaluate: function (x) {
                     if (this.checkConditions(x, this.conditions)) {
-                        try {
-                            return this.compiled.evaluate(this.parser.createScope({ x: x }));
-                        } catch (error) {
-                            return NaN;
-                        }
+                        return evaluate(x);
                     }
                     return NaN;
                 },
@@ -814,10 +814,7 @@ class EquationParser {
     }
 
     preprocessAdvancedEquation(equation) {
-        const functionNames = this.mathFunctions
-            .filter(name => name !== 'log')
-            .concat(['logBase', 'naturalLog'])
-            .sort((a, b) => b.length - a.length);
+        const functionNames = [...this.mathFunctions].sort((a, b) => b.length - a.length);
         const functionAlternates = functionNames.join('|');
 
         equation = equation
@@ -837,14 +834,14 @@ class EquationParser {
         equation = equation.replace(/(\d+(?:\.\d+)?)\s*(?:deg|°)\b/gi, '($1*pi/180)');
 
         equation = equation.replace(/\bln\s*\(/gi, 'naturalLog(');
-        equation = equation.replace(/\blog_([a-zA-Z0-9.]+)\s*\(([^()]*)\)/gi, 'logBase($2,$1)');
-        equation = equation.replace(/\blog\s*\(([^,()]+)\s*,\s*([^()]*)\)/gi, 'logBase($2,$1)');
-        equation = equation.replace(/\blog10\s*\(([^()]*)\)/gi, 'logBase($1,10)');
-        equation = equation.replace(/\blog2\s*\(([^()]*)\)/gi, 'logBase($1,2)');
-        equation = equation.replace(/\blog\s*\(([^()]*)\)/gi, 'logBase($1,10)');
+        equation = equation.replace(/\blog_([a-zA-Z0-9.]+)\s*\(/gi, 'log($1,');
+        equation = equation.replace(/\blog(10|2)\s*\(/gi, 'log($1,');
 
-        equation = equation.replace(new RegExp(`\\b(${functionAlternates})([a-zA-Z])`, 'gi'), '$1($2)');
-        equation = equation.replace(new RegExp(`\\b(${functionAlternates})(\\d)`, 'gi'), '$1($2)');
+        equation = equation.replace(
+            new RegExp(`\\b(${functionAlternates})([a-zA-Z0-9])(?![a-zA-Z0-9_]|\\s*\\()`, 'gi'),
+            (match, name, arg) => functionNames.some(fn => fn.toLowerCase() === match.toLowerCase())
+                ? match : `${name}(${arg})`
+        );
 
         equation = equation.replace(/\barcsin\b/gi, 'asin');
         equation = equation.replace(/\barccos\b/gi, 'acos');
@@ -853,9 +850,6 @@ class EquationParser {
         equation = equation.replace(/\barccsc\b/gi, 'acsc');
         equation = equation.replace(/\barccot\b/gi, 'acot');
 
-        equation = equation.replace(/\be\^/g, 'exp(');
-        equation = equation.replace(/exp\(([^()]+)\)/g, 'exp($1)');
-        equation = equation.replace(/exp\(([a-zA-Z0-9\.\+\-\*\/\^]+)(?!\))/g, 'exp($1)');
 
         equation = equation.replace(/(\d)([a-zA-Z])/g, '$1*$2');
         equation = equation.replace(/\)\(/g, ')*(');
@@ -890,13 +884,14 @@ class EquationParser {
 }
 
 class EquationRenderer {
-    constructor(p5Instance) {
+    constructor(p5Instance, { preview = false } = {}) {
         this.p5 = p5Instance;
+        this.preview = preview;
     }
 
     drawEquation(equation, xMin, xMax, yMin, yMax, width, height) {
         this.p5.stroke(equation.color);
-        this.p5.strokeWeight(3);
+        this.p5.strokeWeight(this.preview ? 2 : 3);
         this.p5.noFill();
 
         switch (equation.type) {
@@ -926,7 +921,7 @@ class EquationRenderer {
 
     drawExplicitY(equation, xMin, xMax, yMin, yMax, width, height) {
         const points = [];
-        const step = Math.min(0.02, (xMax - xMin) / 1000);
+        const step = this.preview ? (xMax - xMin) / 320 : Math.min(0.02, (xMax - xMin) / 1000);
 
         for (let x = xMin; x <= xMax + step; x += step) {
             const y = equation.evaluate(x);
@@ -1007,7 +1002,7 @@ class EquationRenderer {
 
     drawExplicitX(equation, yMin, yMax, xMin, xMax, width, height) {
         const points = [];
-        const step = Math.min(0.02, (yMax - yMin) / 1000);
+        const step = this.preview ? (yMax - yMin) / 320 : Math.min(0.02, (yMax - yMin) / 1000);
 
         for (let y = yMin; y <= yMax + step; y += step) {
             const x = equation.evaluate(y);
@@ -1025,11 +1020,11 @@ class EquationRenderer {
     }
 
     drawImplicit(equation, xMin, xMax, yMin, yMax, width, height) {
-        const points = equation.getPoints(xMin, xMax, yMin, yMax, 80);
+        const points = equation.getPoints(xMin, xMax, yMin, yMax, this.preview ? 40 : 80);
 
         if (points.length === 0) return;
 
-        const curves = this.groupPointsIntoCurves(points, 0.5);
+        const curves = this.groupPointsIntoCurves(points, this.preview ? 0.9 : 0.5);
 
         curves.forEach(curve => {
             if (curve.length > 1) {
@@ -1050,7 +1045,7 @@ class EquationRenderer {
     }
 
     drawPolar(equation, xMin, xMax, yMin, yMax, width, height) {
-        const points = equation.getPoints(0, 4 * Math.PI, 0.02);
+        const points = equation.getPoints(0, 4 * Math.PI, this.preview ? 0.04 : 0.02);
 
         if (points.length < 2) return;
 
@@ -1066,7 +1061,7 @@ class EquationRenderer {
     drawParametric(equation, xMin, xMax, yMin, yMax, width, height) {
         // Determine appropriate t range based on the equation
         // Default to 0 to 2π for most curves, extend for spirals, etc.
-        const points = equation.getPoints(0, 2 * Math.PI, 0.02);
+        const points = equation.getPoints(0, 2 * Math.PI, this.preview ? 0.04 : 0.02);
 
         if (points.length < 2) return;
 
@@ -1088,7 +1083,7 @@ class EquationRenderer {
         this.p5.noStroke();
         this.p5.fill(equation.color);
 
-        const resolution = 40;
+        const resolution = this.preview ? 24 : 40;
         const xStep = (xMax - xMin) / resolution;
         const yStep = (yMax - yMin) / resolution;
         const rectWidth = width / resolution;
