@@ -7,6 +7,8 @@
     "dev": "node scripts/site.mjs --serve",
     "build": "node scripts/site.mjs",
     "check:seo": "node scripts/check-seo.mjs",
+    "check:lab": "node scripts/check-graph-lab.mjs",
+    "check:practice": "node scripts/check-practice.mjs",
     "lint": "eslint .",
     "preview": "node scripts/site.mjs --serve --dist"
   },

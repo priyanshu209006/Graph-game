@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Transformations and Absolute Value | Marbleslides</title>
+<meta name="description" content="Understand horizontal and vertical shifts, reflections, and scaling. Build V-shaped tracks and solve for absolute-value parameters from target coordinates.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/transformations/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/transformations/">
+<meta property="og:title" content="Graph Transformations and Absolute Value | Marbleslides">
+<meta property="og:description" content="Understand horizontal and vertical shifts, reflections, and scaling. Build V-shaped tracks and solve for absolute-value parameters from target coordinates.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Graph Transformations and Absolute Value | Marbleslides">
+<meta name="twitter:description" content="Understand horizontal and vertical shifts, reflections, and scaling. Build V-shaped tracks and solve for absolute-value parameters from target coordinates.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/transformations/#webpage", "url": "https://marbleslides.email/learn/transformations/", "name": "Graph Transformations and Absolute Value | Marbleslides", "description": "Understand horizontal and vertical shifts, reflections, and scaling. Build V-shaped tracks and solve for absolute-value parameters from target coordinates.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "Graph Transformations and Absolute Value", "item": "https://marbleslides.email/learn/transformations/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page learning-article">
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Graph Transformations and Absolute Value</h1>
+
+<p class="article-lead">Instead of memorising dozens of unrelated equations, start with one familiar graph and move or resize it. Graph transformations describe exactly how the input and output change. The same rules explain linear, quadratic, absolute-value and sinusoidal curves.</p>
+<h2>Read the transformation formula</h2><p>Consider <code>y = a f(x - h) + k</code>. The value h moves the graph horizontally and k moves it vertically. Multiplying the function by a changes vertical scale; if a is negative, the graph is reflected in the x-axis before the vertical shift. For h = 3, the expression is x − 3: subtracting inside the function moves its features right, not left.</p>
+<p>If the parent graph contains (u, v), then the transformed graph contains (u + h, av + k). This point-mapping rule is more reliable than relying on visual intuition. Apply it to a turning point or a distinctive crossing first, then check two other points.</p>
+<table class="math-table"><caption>Map three points on y = |x| to y = 0.5|x − 2| − 1</caption><thead><tr><th scope="col">Original point</th><th scope="col">New x = u + 2</th><th scope="col">New y = 0.5v − 1</th><th scope="col">New point</th></tr></thead><tbody><tr><td>(−4, 4)</td><td>−2</td><td>1</td><td>(−2, 1)</td></tr><tr><td>(0, 0)</td><td>2</td><td>−1</td><td>(2, −1)</td></tr><tr><td>(4, 4)</td><td>6</td><td>1</td><td>(6, 1)</td></tr></tbody></table>
+<h2>Absolute value as a V-shaped track</h2><p>The parent function |x| is the non-negative distance of x from zero. Its graph has a corner at the origin. The transformed form <code>y = a*abs(x-h)+k</code> moves the corner to (h, k). With a positive a, the two sides rise away from the corner. With negative a, the corner becomes a maximum and the sides fall away.</p>
+<p>For a positive a, the left limb has slope −a and the right limb has slope +a. Unlike a parabola, each limb has constant slope. The corner changes slope abruptly, so the marble's motion at that point is governed by the game's numerical track-contact handling rather than a smooth curve.</p>
+<div class="worked-example"><h3>Example: find an absolute-value equation from three stars</h3><p>The lowest point is (1, −3), so h = 1, k = −3. A second star at (5, 1) is 4 units right of the corner. Substitute it into <code>1 = a|5 − 1| − 3</code>. Add 3 to obtain 4 = 4a, so a = 1. The equation is <code>y = abs(x - 1) - 3</code>.</p><p>A third star at (−3, 1) is four units left of the corner. Its predicted y-value is |−3 − 1| − 3 = 1. The same height at equal horizontal distances is a symmetry check.</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+abs%28x+-+1%29+-+3">Plot this example in Zen mode</a></div>
+<h2>Horizontal scaling is different</h2>
+<p>Adding a factor inside a function changes horizontal scale. For a graph <code>y = f(bx)</code> with b positive, an original point (u, v) moves to (u/b, v). For example, y = sin(2x) repeats twice as often as sin(x), while sin(x/2) repeats half as often. A negative factor reflects the graph across the y-axis before any horizontal shift.</p>
+<p>Do not confuse moving the corner of a graph with moving all its outputs by a constant. Compare |x − 2| and |x| − 2 at x = 0: their outputs are 2 and −2 respectively. Their corners are at (2, 0) and (0, −2).</p>
+<h2>Investigate one change at a time</h2><p>Open the graph lab's absolute-value family. First set a = 1, h = 0, k = 0. Record the corner and heights at x = −4 and 4. Shift h to 2, keeping a and k fixed. Then reflect by making a negative. Finally shift k to −2. Describe what remained unchanged at each step: width, corner position, direction of opening, or symmetry.</p>
+<h2>Test yourself</h2><div class="exercise"><p><strong>1.</strong> Where is the corner of y = −2|x + 3| + 4?</p><details><summary>Show solution</summary><p>(−3, 4). The graph opens downward and the limbs have slopes +2 and −2.</p></details></div><div class="exercise"><p><strong>2.</strong> Transform the point (3, 9) on y = x² under y = 0.5(x − 1)² + 2.</p><details><summary>Show solution</summary><p>The transformed x is 3 + 1 = 4; transformed y is 0.5(9) + 2 = 6.5. New point (4, 6.5).</p></details></div><div class="exercise"><p><strong>3.</strong> A V has corner (2, −1) and goes through (6, 7). Find a.</p><details><summary>Show solution</summary><p>7 = 4a − 1, giving a = 2.</p></details></div><div class="exercise"><p><strong>4.</strong> What changes in y = sin(x) + 3?</p><details><summary>Show solution</summary><p>Only the midline shifts to y = 3. Amplitude and period stay unchanged.</p></details></div><h2>Continue learning</h2><div class="page-actions"><a class="ghost-link" href="/learn/parabolas/">Quadratic transformations</a><a class="ghost-link" href="/learn/waves/">Sine transformations</a><a class="ghost-link" href="/explore/?family=absolute">Absolute-value lab</a></div>
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/practice/">Practice</a><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Design Multi-Stage Marble Tracks | Marbleslides</title>
+<meta name="description" content="Build joined graph segments, match endpoints and slopes, check launch geometry, and debug missed stars with a complete multi-track design activity.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/track-design/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/track-design/">
+<meta property="og:title" content="How to Design Multi-Stage Marble Tracks | Marbleslides">
+<meta property="og:description" content="Build joined graph segments, match endpoints and slopes, check launch geometry, and debug missed stars with a complete multi-track design activity.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Design Multi-Stage Marble Tracks | Marbleslides">
+<meta name="twitter:description" content="Build joined graph segments, match endpoints and slopes, check launch geometry, and debug missed stars with a complete multi-track design activity.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/track-design/#webpage", "url": "https://marbleslides.email/learn/track-design/", "name": "How to Design Multi-Stage Marble Tracks | Marbleslides", "description": "Build joined graph segments, match endpoints and slopes, check launch geometry, and debug missed stars with a complete multi-track design activity.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "How to Design Multi-Stage Marble Tracks", "item": "https://marbleslides.email/learn/track-design/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page learning-article">
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>How to Design Multi-Stage Marble Tracks</h1>
+
+<p class="article-lead">A single equation is not always enough to reach every star. A thoughtful multi-stage track uses two or more functions, each chosen for a particular region of the plane. This guide turns a list of coordinates into a design, then separates the geometric design from the marble simulation.</p>
+<h2>Define the problem before plotting</h2>
+<p>Use the following original practice layout as a planning exercise. A marble starts above the left side. The required waypoints are A(−6, 5), B(0, 2), C(4, 0) and D(8, −3). First inspect the slopes between consecutive points: A→B drops 3 units over 6, B→C drops 2 over 4, and C→D drops 3 over 4. A, B and C are collinear; D does not lie on their line.</p>
+<div class="worked-example"><h3>Stage 1: a gentle ramp</h3><p>m = (2 − 5)/(0 − (−6)) = −0.5. B is on the y-axis, so b = 2. Use <code>y = -0.5x + 2 {-8 &lt;= x &lt;= 4}</code>. A at −6 is at height 5, B at 0 is at height 2 and C at x = 4 is at 0.</p><p>Starting the domain at x = −8 rather than −6 provides track before the first waypoint. If a particular game mode places the launch elsewhere, the starting segment may need redesign.</p>
+<h3>Stage 2: a steeper exit</h3><p>The required slope from C to D is (−3 − 0)/(8 − 4) = −0.75. Substitute C: 0 = −0.75(4) + b gives b = 3. The second equation is <code>y = -0.75x + 3 {4 &lt;= x &lt;= 8}</code>. Its start point is C; at x = 8 its height is −3.</p>
+<table class="math-table"><caption>Verify waypoints before simulation</caption><thead><tr><th scope="col">x</th><th scope="col">Track 1 height</th><th scope="col">Track 2 height</th></tr></thead><tbody><tr><td>−6</td><td>5</td><td>Not plotted</td></tr><tr><td>0</td><td>2</td><td>Not plotted</td></tr><tr><td>4</td><td>0</td><td>0</td></tr><tr><td>8</td><td>Not plotted</td><td>−3</td></tr></tbody></table>
+<p>The two segments have equal height at x = 4. This gives a continuous joint with a small slope change. It is a geometric solution to the waypoint task, not a claim that the built-in game will generate this exact star layout.</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+-0.5x+%2B+2+%7B-8+%3C%3D+x+%3C%3D+4%7D">Load stage 1 in Zen mode</a><p>After plotting it, type and plot the second equation. Inspect both endpoints and launch several times.</p></div>
+<h2>Design a smooth connection</h2>
+<p>A smooth track connects both the position and the direction of motion. Suppose the first segment is y = −0.5x + 2 and ends at x = 4. Its height is 0 and slope is −0.5. A quadratic starting there can use the form <code>y = a(x - 4)^2 - 0.5(x - 4)</code>. At x = 4 both terms vanish. Its derivative at x = 4 is −0.5 regardless of a, so the slope also matches.</p>
+<p>Require the curve to pass through (8, −3): at x = 8, −3 = 16a − 2, hence a = −1/16 = −0.0625. The full expression <code>y = -0.0625(x - 4)^2 - 0.5(x - 4) {4 &lt;= x &lt;= 8}</code> bends gradually downward. This demonstrates how an additional degree of freedom lets us meet both slope and endpoint constraints.</p>
+<h2>Debug checklist: what went wrong?</h2>
+<dl class="mode-guide"><dt>Miss at launch</dt><dd>Check whether the marbles begin above a reachable portion of the graph. Extend or relocate the first track where permitted.</dd><dt>Gap between segments</dt><dd>Calculate left and right endpoint coordinates exactly. A domain restriction might remove the intended joint.</dd><dt>Star off the track</dt><dd>Substitute the star's x into the selected equation and compare the predicted y. Recompute the coefficient rather than repeatedly guessing.</dd><dt>Marble stalls</dt><dd>A horizontal or uphill section can slow motion. Try a downhill continuation or reconsider the approach.</dd><dt>Unexpected route</dt><dd>Overlapping tracks may compete for contact. Restrict unnecessary parts of each equation.</dd></dl>
+<h2>Record an experiment</h2><p>Keep the launch point fixed and test the two straight segments. Replace only the second segment with the smooth quadratic. Compare the shape at the joint, whether the marble continues downhill, and repeatability. If a mode generates random stars, use the experiment to compare geometry rather than treating its score as an exact measure of the original waypoint design.</p>
+<h2>Test yourself</h2><div class="exercise"><p><strong>1.</strong> A ramp ends at (1, 4). The next segment is horizontal through x = 5. Write it.</p><details><summary>Show solution</summary><p>y = 4 {1 &lt;= x &lt;= 5}.</p></details></div><div class="exercise"><p><strong>2.</strong> A track ends at (0, 2). The next line must pass through (4, −2). Find its slope and intercept.</p><details><summary>Show solution</summary><p>m = (−2 − 2)/4 = −1; b = 2.</p></details></div><div class="exercise"><p><strong>3.</strong> Two segments agree at a joint but have slopes −0.5 and −1. Are they continuous and smooth?</p><details><summary>Show solution</summary><p>Continuous in position, but not differentiable at the joint because their derivatives differ.</p></details></div><div class="exercise"><p><strong>4.</strong> A target has x = 5 on a segment restricted to x between −4 and 4. What must change?</p><details><summary>Show solution</summary><p>That target cannot lie on the restricted segment, even if it satisfies its unrestricted formula. Extend the domain or add another segment.</p></details></div><h2>Continue learning</h2><div class="page-actions"><a class="ghost-link" href="/learn/intersections/">Track intersections</a><a class="ghost-link" href="/learn/calculus-motion/">Slope and motion</a><a class="ghost-link" href="/practice/#tracks">Track-design practice</a></div>
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/practice/">Practice</a><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

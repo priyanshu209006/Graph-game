@@ -84,12 +84,25 @@
             <a class="back-link" href="/learn/">All lessons</a>
             <h1>Slope &amp; Intercept</h1>
             <p>In <code>y = mx + b</code>, <code>m</code> controls how steeply the track rises or falls, and <code>b</code> controls where the line crosses the y-axis. A marble released on a line with negative slope can roll down toward the right.</p>
+            <h2>Find a line from two coordinates</h2>
+            <div class="worked-example"><p>Consider the stars A = (−6, 3.5), B = (−2, 0.5), and C = (4, −4), from the third linear puzzle.</p>
+            <ol class="content-list"><li>Calculate the change in height: 0.5 − 3.5 = −3.</li><li>Calculate the horizontal change: −2 − (−6) = 4.</li><li>Divide: m = −3/4 = −0.75.</li><li>Use point B: 0.5 = −0.75(−2) + b, so b = −1.</li><li>Check point C: −0.75(4) − 1 = −4.</li></ol>
+            <p><strong>Answer:</strong> <code>y = -0.75x - 1</code>. The track drops 3 units for every 4 units to the right.</p>
+            <table class="math-table"><caption>Check the calculated line</caption><thead><tr><th scope="col">x</th><th scope="col">Substitution</th><th scope="col">y</th></tr></thead><tbody><tr><td>−6</td><td>4.5 − 1</td><td>3.5</td></tr><tr><td>−2</td><td>1.5 − 1</td><td>0.5</td></tr><tr><td>4</td><td>−3 − 1</td><td>−4</td></tr></tbody></table></div>
+            <h2>Change one parameter at a time</h2>
+            <p>Compare <code>y = -0.25x + 2</code> and <code>y = -0.5x + 2</code>. Both pass through (0, 2), but the second falls twice as fast: at x = 4 it reaches 0 instead of 1. Changing the intercept instead raises or lowers every point by the same amount without changing steepness.</p>
+            <div class="page-actions"><a class="primary-link" href="/explore/?family=line">Experiment with slope and intercept</a></div>
             <h2>Play three linear puzzles</h2>
             <ol class="lesson-list">
                 <li><h3>Tilt the track</h3><p>Change the slope while keeping the y-intercept fixed. Use two stars to calculate rise divided by run.</p><a class="ghost-link" href="/?lesson=linear.slope">Play Tilt the track</a></li>
                 <li><h3>Raise the line</h3><p>Shift a line vertically. The star on the y-axis shows the height of the intercept.</p><a class="ghost-link" href="/?lesson=linear.intercept">Play Raise the line</a></li>
                 <li><h3>Build from two points</h3><p>Work out the slope, then substitute a star’s coordinates into <code>y = mx + b</code> to find the intercept.</p><a class="ghost-link" href="/?lesson=linear.two-points">Play Build from two points</a></li>
             </ol>
+            <h2>Check your understanding</h2>
+            <div class="exercise"><p><strong>1.</strong> Which line falls farther between x = −2 and x = 2: <code>y = -x + 3</code> or <code>y = -0.5x + 3</code>?</p><details><summary>Show answer</summary><p>The first falls 4 units; the second falls 2 units. Their y-intercepts are identical, but their slopes differ.</p></details></div>
+            <div class="exercise"><p><strong>2.</strong> Find a line through (−4, 5) and (2, 2), then predict its y-coordinate at x = 6.</p><details><summary>Show answer</summary><p>m = (2 − 5)/6 = −0.5. From (2, 2), b = 3. The equation is <code>y = -0.5x + 3</code>, giving y = 0 at x = 6.</p></details></div>
+            <div class="exercise"><p><strong>3.</strong> How can you make a ramp parallel to <code>y = -x + 1</code> that passes through (0, 4)?</p><details><summary>Show answer</summary><p>Keep m = −1 and set b = 4. Parallel lines share the same slope.</p></details></div>
+            <h2>Common mistakes</h2><ul class="content-list"><li>Subtract the coordinates in the same order for rise and run. Mixing the order reverses the slope.</li><li>The y-intercept is the height at x = 0, not necessarily the first point you read.</li><li>A horizontal line has slope zero; a vertical line has undefined slope and cannot be written as y = mx + b.</li></ul>
             <h2>For the classroom</h2>
             <p>Share the link to a specific puzzle and ask students to predict the path before launching. After solving, have them explain which coefficient they changed, what happened to the track, and why the marble reached the next star.</p>
             <p>For a quick worked example, a line crossing the y-axis at 3 and falling 1 unit for every 2 it moves right has equation <code>y = -0.5x + 3</code>.</p>

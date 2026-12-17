@@ -1354,6 +1354,15 @@ class Game {
 
 // Initialize game when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-    window.game = new Game();
-    game = window.game; // For global access
+    const gameError = document.getElementById('gameLoadError');
+    try {
+        if (typeof p5 === 'undefined' || typeof math === 'undefined') {
+            throw new Error('Required graphing libraries did not load.');
+        }
+        window.game = new Game();
+        game = window.game; // For global access
+    } catch (error) {
+        console.error('Marbleslides could not start:', error);
+        if (gameError) gameError.hidden = false;
+    }
 });

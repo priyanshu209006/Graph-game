@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Intersections and Simultaneous Equations | Marbleslides</title>
+<meta name="description" content="Find where two lines or a line and parabola intersect. Solve simultaneous equations, distinguish parallel and coincident graphs, and plan track junctions.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/intersections/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/intersections/">
+<meta property="og:title" content="Graph Intersections and Simultaneous Equations | Marbleslides">
+<meta property="og:description" content="Find where two lines or a line and parabola intersect. Solve simultaneous equations, distinguish parallel and coincident graphs, and plan track junctions.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Graph Intersections and Simultaneous Equations | Marbleslides">
+<meta name="twitter:description" content="Find where two lines or a line and parabola intersect. Solve simultaneous equations, distinguish parallel and coincident graphs, and plan track junctions.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/intersections/#webpage", "url": "https://marbleslides.email/learn/intersections/", "name": "Graph Intersections and Simultaneous Equations | Marbleslides", "description": "Find where two lines or a line and parabola intersect. Solve simultaneous equations, distinguish parallel and coincident graphs, and plan track junctions.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "Graph Intersections and Simultaneous Equations", "item": "https://marbleslides.email/learn/intersections/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page learning-article">
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Graph Intersections and Simultaneous Equations</h1>
+
+<p class="article-lead">When two plotted tracks intersect, they share the same coordinate. This can be found algebraically without estimating from a drawing. Knowing the intersection helps design track joints, explain multiple solutions and distinguish crossing from touching.</p>
+<h2>Two lines: solve by setting the heights equal</h2>
+<div class="worked-example"><h3>Example: y = −0.5x + 3 and y = 0.5x − 1</h3><p>At an intersection both expressions have the same x and y. Set their right sides equal:</p><ol class="content-list"><li>−0.5x + 3 = 0.5x − 1.</li><li>Add 0.5x and add 1: 4 = x.</li><li>Use either equation: y = −2 + 3 = 1.</li><li>Check the other: 0.5(4) − 1 = 1.</li></ol><p>The intersection is <strong>(4, 1)</strong>. It is not enough to find x = 4: report the ordered pair and verify both equations.</p></div>
+<p>For y = m₁x + b₁ and y = m₂x + b₂, subtract one equation from the other to obtain <code>x = (b₂ − b₁)/(m₁ − m₂)</code> whenever the slopes differ. Equal slopes produce either parallel lines with no solution or coincident lines with infinitely many solutions if the intercepts also match.</p>
+<table class="math-table"><caption>Number of solutions for line pairs</caption><thead><tr><th scope="col">First line</th><th scope="col">Second line</th><th scope="col">Intersections</th></tr></thead><tbody><tr><td>y = x + 1</td><td>y = −x + 3</td><td>One: (1, 2)</td></tr><tr><td>y = x + 1</td><td>y = x − 3</td><td>None</td></tr><tr><td>y = 2x − 1</td><td>2y = 4x − 2</td><td>Infinitely many</td></tr></tbody></table>
+<h2>Line and parabola: two, one or zero real intersections</h2>
+<p>Set <code>y = x² - 4</code> equal to the horizontal line <code>y = 0</code>. Solving x² = 4 gives x = −2 and x = 2, so the crossing points are (−2, 0) and (2, 0). If the horizontal line is at y = −4, x² = 0, so it touches the vertex at (0, −4). At y = −5, x² = −1 has no real solution.</p>
+<div class="worked-example"><h3>Example: crossing a tilted line</h3><p>Find where <code>y = x² - 2x</code> meets <code>y = x + 4</code>. Equalising gives x² − 3x − 4 = 0. Factorise into (x − 4)(x + 1) = 0. Therefore x = 4 or x = −1. The line gives y = 8 or y = 3, respectively. Both points satisfy the original quadratic: 16 − 8 = 8 and 1 + 2 = 3.</p></div>
+<h2>Intersection is not the same as a good junction</h2>
+<p>Imagine two descending lines crossing at (2, 3). A marble approaching the crossing may continue along the track it already occupies, depending on the contact algorithm and direction. Simply drawing intersecting graphs does not specify which route the marble must take. To create an intentional transfer, restrict the first graph so it ends at the joint and the next graph starts there. Check that both endpoint heights match.</p>
+<p>Example: <code>y = -0.5x + 4 {-4 &lt;= x &lt;= 2}</code> ends at (2, 3). A second track with slope −1 must obey 3 = −1(2) + b, hence b = 5. The second equation is <code>y = -x + 5 {2 &lt;= x &lt;= 7}</code>. The result is continuous but changes slope at the joint. A smooth junction requires matching slopes as well as heights.</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+-0.5x+%2B+4+%7B-4+%3C%3D+x+%3C%3D+2%7D">Try the first restricted track</a>
+<h2>Debug a claimed crossing</h2><p>If the graph looks as if the curves cross but the algebra gives different heights, check the coordinate scale and expressions. Also make sure the proposed x is inside the restricted domain of both curves; a mathematical intersection of the unrestricted functions may not exist on your actual track.</p>
+<h2>Test yourself</h2><div class="exercise"><p><strong>1.</strong> Solve y = 2x − 3 and y = −x + 6.</p><details><summary>Show solution</summary><p>2x − 3 = −x + 6 gives x = 3 and y = 3.</p></details></div><div class="exercise"><p><strong>2.</strong> Do y = −0.5x + 1 and y = −0.5x + 4 ever meet?</p><details><summary>Show solution</summary><p>No. Slopes are equal and intercepts differ.</p></details></div><div class="exercise"><p><strong>3.</strong> Where does y = x² meet y = 9?</p><details><summary>Show solution</summary><p>x = ±3, so (−3, 9) and (3, 9).</p></details></div><div class="exercise"><p><strong>4.</strong> A line with slope −2 must begin at (3, 2). Find b.</p><details><summary>Show solution</summary><p>2 = −6 + b, so b = 8. The line is y = −2x + 8.</p></details></div><h2>Continue learning</h2><div class="page-actions"><a class="ghost-link" href="/learn/domain-and-range/">Domain restrictions</a><a class="ghost-link" href="/learn/track-design/">Multi-stage track design</a><a class="ghost-link" href="/practice/#intersections">Intersection practice</a></div>
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/practice/">Practice</a><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

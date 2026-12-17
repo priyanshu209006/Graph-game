@@ -702,3 +702,115 @@ button:disabled { opacity: 0.5; cursor: default; }
     .keyboard-key { font-size: 11px; }
     .editor-tools .ghost-link { padding-inline: 5px; }
 }
+
+/* Learning content stays separate from the fixed-height game workspace. */
+.home-learning {
+    width: min(calc(100% - 24px), 1050px);
+    margin: 14px auto 32px;
+}
+.home-learning h2:first-child { margin-top: 0; font-size: clamp(23px, 4vw, 32px); }
+.home-learning > h3 { margin-top: 22px; }
+.home-learning .lesson-grid h3 a { color: var(--primary-dark); }
+.worked-example {
+    background: #f5f8ff;
+    border: 1px solid #d9e4f7;
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: clamp(12px, 3vw, 22px);
+    margin: 14px 0;
+}
+.math-table {
+    width: 100%;
+    margin: 12px 0;
+    border: 1px solid #e0e7f1;
+    border-collapse: collapse;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    text-align: left;
+}
+.math-table caption { padding: 5px 0; text-align: left; color: var(--muted); font-size: 13px; }
+.math-table th, .math-table td { padding: 8px 12px; border-bottom: 1px solid #e0e7f1; }
+.math-table thead { background: #e8efff; }
+.math-table tbody { background: #fff; }
+.exercise { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.exercise details { margin-top: 7px; }
+.exercise summary { width: fit-content; color: var(--primary-dark); font-weight: 650; text-decoration: underline; }
+.exercise details p { margin: 8px 0 0; border-left: 3px solid var(--green); padding: 4px 10px; }
+.lab { margin: 20px 0; border: 1px solid var(--line); border-radius: 12px; padding: clamp(10px, 2vw, 18px); background: #f6f9fe; }
+.lab-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.lab-toolbar label { font-weight: 700; }
+.lab-toolbar select, .lab-domain input[type=number] { background: white; color: var(--ink); border: 1px solid #aebed8; padding: 8px; border-radius: 6px; font: inherit; }
+.lab-toolbar select { flex: 1; min-width: 130px; }
+.lab-workspace { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.lab-plot, .lab-controls { min-width: 0; }
+.lab-plot canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.lab-equation { margin-top: 9px; padding: 9px 12px; background: #e8efff; border-radius: 6px; font: 650 14px/1.5 var(--font-mono); overflow-wrap: anywhere; }
+#lab-summary, #target-feedback, #domain-message { font-size: 13px; color: #334969; }
+.lab-controls, #coefficient-controls { display: grid; gap: 12px; }
+.lab-slider { padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.lab-slider-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 650; }
+.lab-slider output { color: var(--primary-dark); font-variant-numeric: tabular-nums; font-size: 15px; }
+.lab-slider input { display: block; width: 100%; accent-color: var(--primary); min-height: 32px; margin: 5px 0 0; }
+.lab-domain { min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 8px; margin: 0; }
+.lab-domain legend { font-size: 13px; font-weight: 700; }
+.domain-check { display: flex; align-items: center; gap: 5px; }
+.lab-domain-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding-top: 8px; }
+.lab-domain-inputs label { display: grid; gap: 3px; font-size: 12px; }
+.lab-domain-inputs input { min-width: 0; width: 100%; }
+#target-feedback { padding: 9px; border-radius: 6px; background: #e7f5ec; }
+@media (max-width: 650px) {
+    .lab-workspace { grid-template-columns: minmax(0, 1fr); }
+    .lab-plot { max-width: 510px; margin: 0 auto; }
+    .math-table th, .math-table td { padding: 6px 8px; }
+}
+
+.game-load-error { position: absolute; inset: 10px; z-index: 1; display: grid; align-content: center; justify-items: center; text-align: center; gap: 8px; background: #f8faff; border-radius: 8px; padding: 14px; color: var(--ink); font-size: 14px; }
+.game-load-error a { color: var(--primary-dark); }
+
+/* Long-form graphing lessons and accessible, independently useful practice. */
+.learning-article .article-lead { font-size: 1.08rem; color: #364e73; line-height: 1.7; }
+.learning-article .mode-guide dt { overflow-wrap: anywhere; }
+.learning-article .mode-guide { grid-template-columns: minmax(100px, 0.8fr) minmax(0, 2fr); }
+.learning-article .worked-example h3:not(:first-child) { margin-top: 17px; }
+.learning-article .primary-link { max-width: 100%; white-space: normal; text-align: center; }
+.learning-article p { margin-top: 6px; }
+.topic-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 26px; }
+.topic-nav a { padding: 6px 10px; border-radius: 6px; border: 1px solid #d5e1f2; background: #f5f8ff; color: #234aaf; text-underline-offset: 3px; font-size: 13px; font-weight: 650; }
+.practice-progress { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px; border: 1px solid #cddbf4; border-radius: 8px; background: #edf3ff; }
+.practice-progress progress { flex: 1 1 125px; min-width: 100px; max-width: 100%; height: 12px; accent-color: #2854d1; }
+.practice-group { scroll-margin-top: 20px; margin-top: 24px; }
+.practice-question { margin: 12px 0; padding: 14px; background: #f9fbff; border: 1px solid var(--line); border-radius: 10px; }
+.practice-question h3 { font-size: 16px; line-height: 1.5; }
+.question-number { display: block; margin-bottom: 4px; font-size: 12px; color: #52627c; font-weight: 600; }
+.practice-controls { margin: 8px 0 10px; }
+.practice-controls label { display: block; font-weight: 650; font-size: 13px; margin-bottom: 4px; }
+.practice-input-row { display: flex; align-items: stretch; flex-wrap: wrap; gap: 7px; }
+.practice-input-row input { min-width: 0; flex: 1 1 140px; padding: 8px 10px; border: 1px solid #b8c8e3; border-radius: 7px; background: white; color: #182540; font-variant-numeric: tabular-nums; }
+.practice-input-row button { min-height: 40px; }
+.practice-feedback { color: #8e261e; font-size: 13px; min-height: 1.2em; }
+.practice-question[data-status="correct"] { border-color: #83bca4; background: #f2faf5; }
+.practice-question[data-status="correct"] .practice-feedback { color: #176c58; }
+.practice-question summary { font-weight: 650; color: var(--primary-dark); text-decoration: underline; width: fit-content; }
+.practice-question details[open] > p { margin-top: 7px; border-left: 3px solid #2854d1; padding-left: 10px; }
+.answer-space { min-height: 1.6em; border-bottom: 1px solid #c3cfdf; margin: 8px 0; }
+.large-answer { min-height: 5em; }
+.worksheet-name { font-weight: 600; padding: 8px 0; }
+@media (max-width: 520px) {
+    .learning-article .mode-guide { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .learning-article .mode-guide dd { margin-bottom: 10px; }
+    .practice-question { padding: 10px; }
+    .practice-input-row .ghost-link { white-space: normal; }
+    .math-table { table-layout: fixed; overflow-wrap: anywhere; }
+}
+@media print {
+    body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+    .page-shell { width: 100%; padding: 0; }
+    .content-page { border: 0; padding: 0; color: #000; }
+    .content-page h1, .content-page h2, .content-page h3, .content-page a { color: #000; }
+    .top-bar, .site-footer, .back-link, .no-print, .page-actions, .practice-controls, .practice-progress, .topic-nav { display: none !important; }
+    .answer-space { min-height: 28px; border-color: #777; }
+    .large-answer { min-height: 90px; }
+    .worked-example, .practice-question, .math-table { break-inside: avoid; background: white; box-shadow: none; }
+    .learning-article h2, .learning-article h3 { break-after: avoid; }
+}

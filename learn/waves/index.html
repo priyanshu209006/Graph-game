@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sine Graphs: Amplitude, Period and Shifts | Marbleslides</title>
+<meta name="description" content="Learn to calculate the amplitude, period and midline of sine waves with worked numerical examples, graph experiments and self-check exercises.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/waves/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/waves/">
+<meta property="og:title" content="Sine Graphs: Amplitude, Period and Shifts | Marbleslides">
+<meta property="og:description" content="Learn to calculate the amplitude, period and midline of sine waves with worked numerical examples, graph experiments and self-check exercises.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sine Graphs: Amplitude, Period and Shifts | Marbleslides">
+<meta name="twitter:description" content="Learn to calculate the amplitude, period and midline of sine waves with worked numerical examples, graph experiments and self-check exercises.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/waves/#webpage", "url": "https://marbleslides.email/learn/waves/", "name": "Sine Graphs: Amplitude, Period and Shifts | Marbleslides", "description": "Learn to calculate the amplitude, period and midline of sine waves with worked numerical examples, graph experiments and self-check exercises.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "Sine Graphs: Amplitude, Period and Shifts", "item": "https://marbleslides.email/learn/waves/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page">
+
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Sine graphs: build a wave</h1>
+<p>The function <code>y = A*sin(Bx) + D</code> describes a repeating wave. A sinusoidal track alternates between uphill and downhill sections; unlike a straight ramp it does not have a constant slope. Angles in these examples are in radians.</p>
+<h2>Three parameters, three effects</h2>
+<dl class="mode-guide"><dt>Amplitude |A|</dt><dd>Distance from the midline to a peak. Total peak-to-trough height is 2|A|.</dd><dt>Period 2π/|B|</dt><dd>Horizontal distance between consecutive peaks, for B ≠ 0. Doubling |B| halves that distance.</dd><dt>Midline D</dt><dd>The average height of the peak and trough. It shifts the whole wave vertically.</dd></dl>
+<div class="worked-example"><h3>Example: a wave with peak 4 and trough −2</h3><p>Amplitude = (4 − (−2))/2 = 3. Midline = (4 + (−2))/2 = 1. If one full cycle takes 8 x-units, then B = 2π/8 = π/4. One possible equation rising through the midline at x = 0 is <code>y = 3*sin(pi*x/4) + 1</code>.</p>
+<table class="math-table"><caption>Five checkpoints over one full period</caption><thead><tr><th scope="col">x</th><th scope="col">Angle</th><th scope="col">y</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>π/2</td><td>4</td></tr><tr><td>4</td><td>π</td><td>1</td></tr><tr><td>6</td><td>3π/2</td><td>−2</td></tr><tr><td>8</td><td>2π</td><td>1</td></tr></tbody></table>
+<a href="/?mode=zen&amp;equation=y%20%3D%203*sin(pi*x%2F4)%20%2B%201">Plot this wave in the game</a></div>
+<h2>Why a wave is harder to ride</h2>
+<p>A marble can roll into a trough and slow on the next rising section. The maximum height it reaches depends on its initial height, speed and simulation losses. A graph's amplitude alone cannot determine whether a moving marble will clear a peak.</p>
+<p>A gently descending baseline can help create downhill progress while retaining ripples: <code>y = -0.5x + 0.3*sin(x)</code>. Its slope is −0.5 + 0.3cos(x), which is always negative, so its height decreases as x increases. This is different from a pure sine wave, whose slope changes sign.</p>
+<h2>Practice</h2>
+<div class="exercise"><p><strong>1.</strong> A wave has maximum 5 and minimum 1. Find amplitude and midline.</p><details><summary>Show answer</summary><p>Amplitude = 2 and midline = 3.</p></details></div>
+<div class="exercise"><p><strong>2.</strong> Compare <code>sin(x)</code> and <code>sin(2x)</code>. Which fits more cycles in the same horizontal interval?</p><details><summary>Show answer</summary><p>sin(2x) has period π rather than 2π, so it fits twice as many cycles.</p></details></div>
+<div class="exercise"><p><strong>3.</strong> What is the peak height of <code>y = -2*sin(x) - 1</code>?</p><details><summary>Show answer</summary><p>Amplitude is 2 and midline is −1, so the peak is 1 and trough is −3. The negative sign reflects the wave about its midline.</p></details></div>
+<div class="page-actions"><a class="primary-link" href="/explore/?family=wave">Experiment with a sine wave</a><a class="ghost-link" href="/learn/domain-and-range/">Learn domain restrictions</a></div>
+
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

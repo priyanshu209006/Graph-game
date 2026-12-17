@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circles, Ellipses and Implicit Graphs | Marbleslides</title>
+<meta name="description" content="Calculate circle and ellipse centres, radii, semiaxes and intersections. Understand relations, vertical lines and why closed curves need implicit equations.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/circles-conics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/circles-conics/">
+<meta property="og:title" content="Circles, Ellipses and Implicit Graphs | Marbleslides">
+<meta property="og:description" content="Calculate circle and ellipse centres, radii, semiaxes and intersections. Understand relations, vertical lines and why closed curves need implicit equations.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Circles, Ellipses and Implicit Graphs | Marbleslides">
+<meta name="twitter:description" content="Calculate circle and ellipse centres, radii, semiaxes and intersections. Understand relations, vertical lines and why closed curves need implicit equations.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/circles-conics/#webpage", "url": "https://marbleslides.email/learn/circles-conics/", "name": "Circles, Ellipses and Implicit Graphs | Marbleslides", "description": "Calculate circle and ellipse centres, radii, semiaxes and intersections. Understand relations, vertical lines and why closed curves need implicit equations.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "Circles, Ellipses and Implicit Graphs", "item": "https://marbleslides.email/learn/circles-conics/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page learning-article">
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Circles, Ellipses and Implicit Graphs</h1>
+
+<p class="article-lead">Lines and parabolas can often be described as y = f(x). A complete circle is different: at many x-values there are two corresponding y-values. Implicit equations describe geometric curves directly by relating both coordinates.</p>
+<h2>Derive the standard circle equation</h2><p>Every point on a circle is the same distance r from its centre (h, k). The distance formula gives <code>√((x - h)² + (y - k)²) = r</code>. Squaring both sides produces <code>(x - h)^2 + (y - k)^2 = r^2</code>. Substituting any candidate point checks whether it lies on the circle.</p>
+<div class="worked-example"><h3>Example: centre (2, −1), radius 4</h3><p>The equation is <code>(x - 2)^2 + (y + 1)^2 = 16</code>. The rightmost point is (6, −1), leftmost (−2, −1), highest (2, 3) and lowest (2, −5). At x = 4, the equation becomes 4 + (y + 1)² = 16. Thus y = −1 ± √12, approximately 2.464 or −4.464.</p><p>The two values at one x show why the full circle fails the vertical line test. To get single-valued functions, solve for its upper and lower halves: <code>y = -1 + sqrt(16 - (x-2)^2)</code> and <code>y = -1 - sqrt(16 - (x-2)^2)</code>. These real-valued functions have domain [−2, 6].</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=%28x-2%29%5E2+%2B+%28y%2B1%29%5E2+%3D+16">Plot this example in Zen mode</a></div>
+<h2>Turn a circle into a bounded arc</h2><p>A full circle is not always a desirable track. A lower arc with an upward-facing bowl can be represented by the lower square-root function. If only a short section is needed, restrict x further, for example <code>y = -1-sqrt(16-(x-2)^2) {0 &lt;= x &lt;= 5}</code>. Both square-root branches must stay within their natural domain.</p>
+<p>At the left and right extremes of the circle the tangent is vertical, so an ordinary y(x) function has an unbounded slope there. A closed loop is a geometric shape, not a guarantee that a marble will complete a loop. Actual motion depends on launch height, speed and the simulation's treatment of contact.</p>
+<h2>Ellipses: stretch a circle</h2><p>The ellipse centred at (h, k) with horizontal semiaxis a and vertical semiaxis b is described by <code>((x-h)^2)/a² + ((y-k)^2)/b² = 1</code>. For the ellipse <code>(x-1)^2/16 + (y+2)^2/4 = 1</code>, the centre is (1, −2), the horizontal semiaxis is 4 and vertical semiaxis 2. Thus the full width is 8 and height 4.</p>
+<table class="math-table"><caption>Compare the four extreme points</caption><thead><tr><th scope="col">Feature</th><th scope="col">Circle centred at (2, −1), r=4</th><th scope="col">Ellipse centred at (1, −2), a=4, b=2</th></tr></thead><tbody><tr><td>Left</td><td>(−2, −1)</td><td>(−3, −2)</td></tr><tr><td>Right</td><td>(6, −1)</td><td>(5, −2)</td></tr><tr><td>Top</td><td>(2, 3)</td><td>(1, 0)</td></tr><tr><td>Bottom</td><td>(2, −5)</td><td>(1, −4)</td></tr></tbody></table>
+<h2>Intersections with a horizontal line</h2><p>To intersect the circle x² + y² = 25 with y = 3, substitute 3 for y: x² + 9 = 25, so x² = 16. The two intersections are (−4, 3) and (4, 3). If y = 5, the line touches the circle at (0, 5), and if y = 6, there are no real intersections. This is analogous to line–parabola intersections: algebra tells you how many real solutions are possible.</p>
+<h2>Test yourself</h2><div class="exercise"><p><strong>1.</strong> Find the equation of a circle centred at (−3, 2) with radius 5.</p><details><summary>Show solution</summary><p>(x + 3)² + (y − 2)² = 25.</p></details></div><div class="exercise"><p><strong>2.</strong> Does (3, 4) lie on x² + y² = 25?</p><details><summary>Show solution</summary><p>Yes, 9 + 16 = 25.</p></details></div><div class="exercise"><p><strong>3.</strong> What is the maximum y of (x−2)²/9 + (y+1)²/16 = 1?</p><details><summary>Show solution</summary><p>The centre height is −1 and vertical semiaxis is 4, giving maximum y = 3.</p></details></div><div class="exercise"><p><strong>4.</strong> Where does the circle x² + y² = 16 meet x = 0?</p><details><summary>Show solution</summary><p>At (0, 4) and (0, −4).</p></details></div><h2>Continue learning</h2><div class="page-actions"><a class="ghost-link" href="/learn/coordinate-plane/">Coordinates and distances</a><a class="ghost-link" href="/learn/intersections/">Graph intersections</a><a class="ghost-link" href="/examples/">Implicit equation syntax</a></div>
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/practice/">Practice</a><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

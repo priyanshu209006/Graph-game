@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Function Graph Lab | Marbleslides</title>
+<meta name="description" content="Explore lines, parabolas, absolute-value graphs and sine waves. Change coefficients, restrict domains, check coordinates and graph values on an interactive grid.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/explore/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/explore/">
+<meta property="og:title" content="Interactive Function Graph Lab | Marbleslides">
+<meta property="og:description" content="Explore lines, parabolas, absolute-value graphs and sine waves. Change coefficients, restrict domains, check coordinates and graph values on an interactive grid.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Interactive Function Graph Lab | Marbleslides">
+<meta name="twitter:description" content="Explore lines, parabolas, absolute-value graphs and sine waves. Change coefficients, restrict domains, check coordinates and graph values on an interactive grid.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/explore/#webpage", "url": "https://marbleslides.email/explore/", "name": "Interactive Function Graph Lab | Marbleslides", "description": "Explore lines, parabolas, absolute-value graphs and sine waves. Change coefficients, restrict domains, check coordinates and graph values on an interactive grid.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Interactive Function Graph Lab", "item": "https://marbleslides.email/explore/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/graph-lab.js"></script>
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page">
+
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Function graph lab</h1>
+<p>Change one coefficient and see how the graph, equation and numerical values respond. The grid spans −10 to 10 on both axes. Use the exercise targets to practice finding coefficients before trying a marble puzzle.</p>
+<div class="lab" id="graph-lab" hidden>
+ <div class="lab-toolbar"><label for="family">Function family</label><select id="family"><option value="line">Line</option><option value="quadratic">Parabola</option><option value="absolute">Absolute value</option><option value="wave">Sine wave</option></select><button type="button" class="ghost-link" id="reset-lab">Reset</button></div>
+ <div class="lab-workspace">
+  <div class="lab-plot"><canvas id="lab-canvas" width="640" height="640" role="img" aria-label="Coordinate graph. The equation and values are provided in text below."></canvas><p id="lab-equation" class="lab-equation" aria-live="polite">y = -0.5x + 1</p><p id="lab-summary"></p></div>
+  <div class="lab-controls">
+   <div id="coefficient-controls"></div>
+   <fieldset class="lab-domain"><legend>Domain</legend><label class="domain-check"><input type="checkbox" id="limit-domain"> Restrict the graph</label><div class="lab-domain-inputs" id="domain-inputs" hidden><label>From x <input id="domain-min" type="number" min="-10" max="10" step="1" value="-6"></label><label>To x <input id="domain-max" type="number" min="-10" max="10" step="1" value="6"></label></div><p id="domain-message" role="status"></p></fieldset>
+   <button class="ghost-link" type="button" id="target-toggle" aria-pressed="false">Show exercise targets</button><p id="target-feedback" role="status" hidden></p>
+   <a class="primary-link" id="lab-play" href="/?mode=zen">Try this equation in the game</a>
+  </div>
+ </div>
+ <table class="math-table" id="lab-table"><caption>Sample function values (outside a restricted domain: not plotted)</caption><thead><tr><th scope="col">x</th><th scope="col">y</th></tr></thead><tbody></tbody></table>
+</div>
+<noscript><p>The sliders require JavaScript. Use the worked example and practice questions below without it.</p></noscript>
+<h2>Start with a prediction</h2>
+<div class="worked-example"><h3>Example: two points on a line</h3><p>The points (−4, 3) and (4, −1) determine m = −4/8 = −0.5. Then b = 1. Set the line coefficients to m = −0.5 and b = 1. Observe that the graph passes through both points and the y-intercept at (0, 1).</p><table class="math-table"><caption>Expected values</caption><thead><tr><th scope="col">x</th><th scope="col">y</th></tr></thead><tbody><tr><td>−4</td><td>3</td></tr><tr><td>0</td><td>1</td></tr><tr><td>4</td><td>−1</td></tr></tbody></table></div>
+<h2>Four mini experiments</h2>
+<ul class="content-list"><li><strong>Line:</strong> Keep b fixed, then move m from −1 to +1. The intercept stays fixed while the direction of the slope changes. A slope of 0 gives a horizontal graph.</li><li><strong>Parabola:</strong> Set a = 0.25, h = 2, k = −3. Change h to −2 and observe the vertex move four units left. Change a to −0.25 and observe the reflection about y = −3.</li><li><strong>Absolute value:</strong> The graph of y = a|x − h| + k has a sharp corner at (h, k) rather than a smooth vertex. Set a = 0.5, h = 1 and k = −2; compare the two straight limbs.</li><li><strong>Sine:</strong> Set A = 2, B = 1, D = −1. The peak is 1 and trough is −3. Increase B to 2 and compare the horizontal spacing of peaks.</li></ul>
+<h2>Practice without sliders</h2><p>For an independent challenge, try the <a href="/practice/">36-problem graphing workbook</a>. Solve numerically first and use the graph lab to check your intuition.</p><h2>Continue learning</h2>
+<div class="lesson-grid"><article><h3><a href="/learn/slope-intercept/">Linear equations</a></h3><p>Calculate a slope from two points.</p></article><article><h3><a href="/learn/parabolas/">Quadratics</a></h3><p>Find a vertex and opening direction.</p></article><article><h3><a href="/learn/domain-and-range/">Domain &amp; range</a></h3><p>Restrict a graph to a finite interval.</p></article><article><h3><a href="/learn/waves/">Sine waves</a></h3><p>Use the amplitude, period and midline.</p></article></div>
+
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

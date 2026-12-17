@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Slope, Calculus and Marble Motion | Marbleslides</title>
+<meta name="description" content="Connect secant slopes and derivatives to track steepness, turning points and qualitative motion. Distinguish graph geometry from numerical physics.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/calculus-motion/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/calculus-motion/">
+<meta property="og:title" content="Graph Slope, Calculus and Marble Motion | Marbleslides">
+<meta property="og:description" content="Connect secant slopes and derivatives to track steepness, turning points and qualitative motion. Distinguish graph geometry from numerical physics.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Graph Slope, Calculus and Marble Motion | Marbleslides">
+<meta name="twitter:description" content="Connect secant slopes and derivatives to track steepness, turning points and qualitative motion. Distinguish graph geometry from numerical physics.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/calculus-motion/#webpage", "url": "https://marbleslides.email/learn/calculus-motion/", "name": "Graph Slope, Calculus and Marble Motion | Marbleslides", "description": "Connect secant slopes and derivatives to track steepness, turning points and qualitative motion. Distinguish graph geometry from numerical physics.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "Graph Slope, Calculus and Marble Motion", "item": "https://marbleslides.email/learn/calculus-motion/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page learning-article">
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Graph Slope, Calculus and Marble Motion</h1>
+
+<p class="article-lead">A graphing game provides a useful bridge between algebra and introductory calculus. A line has a constant slope, while a curve changes slope from point to point. Derivatives describe that local change, helping predict which parts of a track are uphill, downhill or flat. They do not by themselves predict a complete marble trajectory.</p>
+<h2>Average slope versus instantaneous slope</h2><p>For two points on y = f(x), the average rate of change between x₁ and x₂ is <code>(f(x₂) - f(x₁))/(x₂ - x₁)</code>. Geometrically, it is the slope of a secant line between those points. As the second point approaches the first, the secant approaches the tangent when the derivative exists.</p>
+<div class="worked-example"><h3>Example: slope of y = 0.25x² at x = 2</h3><p>The height at x = 2 is 1. At x = 3, y = 2.25, giving secant slope (2.25 − 1)/(3 − 2) = 1.25. Take closer points to see the average slope approach the derivative.</p>
+<table class="math-table"><caption>Secant slopes approaching the tangent</caption><thead><tr><th scope="col">Second x</th><th scope="col">Second height</th><th scope="col">Average slope from x=2</th></tr></thead><tbody><tr><td>3</td><td>2.25</td><td>1.25</td></tr><tr><td>2.5</td><td>1.5625</td><td>1.125</td></tr><tr><td>2.1</td><td>1.1025</td><td>1.025</td></tr><tr><td>2.01</td><td>1.010025</td><td>1.0025</td></tr></tbody></table>
+<p>The derivative of 0.25x² is 0.5x, which equals 1 at x = 2. The numerical trend supports that exact result.</p></div>
+<h2>Turning points and the sign of a derivative</h2><p>For y = 0.25(x − 2)² − 3, the derivative is 0.5(x − 2). To the left of x = 2 it is negative, so the height decreases as x moves right. To the right it is positive, so the height increases. At x = 2 the slope vanishes; this is the bottom of the bowl.</p>
+<p>The derivative sign describes direction when x increases. A moving marble can be travelling left, right or airborne, so a positive derivative does not universally mean the marble is moving uphill. Determine its direction and track contact before drawing a conclusion.</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+0.25%28x-2%29%5E2+-+3">Plot this example in Zen mode</a>
+<h2>Continuity and smoothness</h2><p>A curve is continuous at a joint when both sides meet at the same location. It is differentiable at the joint when there is also a common finite tangent slope. For example y = |x| is continuous at x = 0 but not differentiable there: its left slope is −1 and right slope is +1. A smooth parabolic bowl has slope 0 at its lowest point.</p>
+<p>In a simplified contact model, smooth transitions can make a path easier to follow. Sharp corners or gaps may lead to changes of contact. The precise outcome depends on the simulation algorithm, time step, collision handling and the marble's incoming velocity.</p>
+<h2>Qualitative energy reasoning</h2><p>For a real object under gravity, the potential-energy change associated with a vertical height change Δy is mgΔy. On an ideal frictionless, non-rotating point-mass track, a release from rest that drops a height Δh would satisfy <code>v² = 2gΔh</code>. Here Δh is a positive downward drop. A rolling marble can also have rotational kinetic energy, and real losses alter the result.</p>
+<p>Marbleslides uses a simplified numerical game simulation. Its graph coordinate units should not be assumed to be metres, and its observed speed or run time should not be interpreted as measured physical data. The graph itself still tells you where the track is descending, where it levels out and whether it has a gap.</p>
+<h2>Use derivatives to choose a downhill ripple</h2><div class="worked-example"><p>Consider <code>y = -0.5x + 0.3*sin(x)</code>. The derivative is −0.5 + 0.3cos(x). Because cos(x) is between −1 and +1, the derivative is between −0.8 and −0.2. It remains negative everywhere, so the graph descends continuously with increasing x despite its rippling appearance. Compare this with y = sin(x), whose derivative cos(x) changes sign.</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+-0.5x+%2B+0.3%2Asin%28x%29">Plot this example in Zen mode</a></div>
+<h2>Investigate and explain</h2><p>Use the sine-wave lab to compare a pure sine wave's peaks and troughs. Then use Zen mode to plot the descending ripple. Before launching, identify portions that can carry the marble downhill to the right. Repeat with a new launch point where possible and record what actually happens rather than claiming the derivative alone explains every contact event.</p>
+<h2>Test yourself</h2><div class="exercise"><p><strong>1.</strong> Find the derivative of y = −0.75x + 2.</p><details><summary>Show solution</summary><p>−0.75, constant along the line.</p></details></div><div class="exercise"><p><strong>2.</strong> Find the slope of y = x² − 4 at x = −2.</p><details><summary>Show solution</summary><p>The derivative is 2x, so slope is −4.</p></details></div><div class="exercise"><p><strong>3.</strong> Where does y = −(x−1)² + 5 have zero slope?</p><details><summary>Show solution</summary><p>Its derivative is −2(x−1), so x = 1, the peak at (1, 5).</p></details></div><div class="exercise"><p><strong>4.</strong> Does y = −0.2x + 0.5sin(x) decrease everywhere?</p><details><summary>Show solution</summary><p>No. The derivative is −0.2 + 0.5cos(x), which can be positive, for example at x = 0.</p></details></div><h2>Continue learning</h2><div class="page-actions"><a class="ghost-link" href="/learn/track-design/">Multi-stage track design</a><a class="ghost-link" href="/learn/parabolas/">Quadratic vertices</a><a class="ghost-link" href="/practice/#calculus">Calculus practice</a></div>
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/practice/">Practice</a><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

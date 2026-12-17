@@ -87,7 +87,7 @@
             <nav class="top-actions" aria-label="Site navigation">
                 <a href="/learn/" class="ghost-link">Learn</a>
                 <a href="/examples/" class="ghost-link">Examples</a>
-                <a href="mailto:ps6306714@gmail.com?subject=Marbleslides%20feedback" class="ghost-link">Contact</a>
+                <a href="/explore/" class="ghost-link">Graph lab</a>
             </nav>
         </header>
 
@@ -127,6 +127,7 @@
             <section class="play-panel" aria-label="Puzzle board">
                 <div class="graph-stage">
                     <div id="gameCanvas" aria-label="Interactive coordinate graph"></div>
+                    <div id="gameLoadError" class="game-load-error" role="status" hidden><strong>The marble game could not load.</strong><p>Reload the page to try again, or open the <a href="/explore/">graph lab</a> to practice functions without the game libraries.</p></div>
                     <span id="draftIndicator" class="draft-indicator" hidden>Unplotted preview</span>
                 </div>
             </section>
@@ -204,6 +205,7 @@
         <footer class="site-footer">
             <p><strong>Marbleslides</strong> <span>Free graphing puzzles</span></p>
             <nav aria-label="About and help">
+                <a href="#guide">Game guide</a>
                 <a href="/learn/">How to play</a>
                 <a href="/about/">About</a>
                 <a href="/contact/">Contact &amp; suggestions</a>
@@ -211,6 +213,30 @@
             </nav>
         </footer>
     </div>
+
+    <section class="home-learning content-page" id="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Turn equations into marble tracks</h2>
+        <p>Marbleslides is a coordinate-geometry puzzle: build a track with an equation, launch the marbles from the blue point, and collect the stars. The track is the graph of your equation, so every coefficient changes where the marbles can travel.</p>
+        <div class="page-actions"><a class="primary-link" href="/?lesson=intro">Start a guided puzzle</a><a class="ghost-link" href="/explore/">Open the graph lab</a></div>
+        <h3>Try this track: a downhill line</h3>
+        <div class="worked-example">
+            <p>Suppose the stars are at (−6, 4), (−2, 2) and (4, −1). The first two points give a slope of (2 − 4)/(−2 − (−6)) = −1/2. Substitute the first point: 4 = (−1/2)(−6) + b, so b = 1.</p>
+            <p><strong>Plot <code>y = -0.5x + 1</code>.</strong> At x = 4 the equation gives y = −1, confirming the third star lies on the same track. Start the marbles above the left end and launch. If the marble misses a star, compare the actual path with your equation before changing it.</p>
+            <a href="/?lesson=linear.slope">Practice the ramp puzzle</a>
+        </div>
+        <h3>Pick a graphing skill to practice</h3>
+        <div class="lesson-grid">
+            <article><h3><a href="/learn/slope-intercept/">Lines &amp; slope</a></h3><p>Calculate rise over run and build a line from target coordinates.</p></article>
+            <article><h3><a href="/learn/parabolas/">Parabolas &amp; vertices</a></h3><p>Move, widen or flip a curve using vertex form.</p></article>
+            <article><h3><a href="/learn/domain-and-range/">Restricted tracks</a></h3><p>Build a ramp that ends at a chosen coordinate instead of extending forever.</p></article>
+            <article><h3><a href="/learn/waves/">Sine waves</a></h3><p>Connect amplitude, period and vertical shift to the shape of a track.</p></article>
+        </div>
+        <h3>Build your skills beyond the game</h3>
+        <div class="lesson-grid"><article><h3><a href="/practice/">36-question practice workbook</a></h3><p>Practice independently with numerical checks and worked answers.</p></article><article><h3><a href="/classroom/">Printable classroom worksheet</a></h3><p>Plan a lesson, solve a three-star ramp, design a parabola and compare track joints.</p></article><article><h3><a href="/learn/track-design/">Multi-stage track design</a></h3><p>Calculate endpoint heights, join graphs and diagnose missed stars.</p></article><article><h3><a href="/learn/">Complete learning library</a></h3><p>Explore coordinate geometry, transformations, intersections, conics, logarithms and calculus.</p></article></div>
+        <h3>What if the track is correct but the marble misses?</h3>
+        <p>Passing through the stars is a geometric condition, not a guarantee of a successful run. A marble needs to reach the track from its launch point. A rising track can slow it down and a gap can make it leave the curve. Reset the run to test the same track again; change one coefficient at a time to isolate the effect.</p>
+        <p>New to equations? Read <a href="/learn/">the learning guide</a>; for accepted equation formats and domain conditions, see <a href="/examples/">the equation reference</a>.</p>
+    </section>
 
     <dialog id="coordsDialog" class="game-dialog" aria-labelledby="coordsTitle">
         <h2 id="coordsTitle">Launch point</h2>

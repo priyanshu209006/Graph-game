@@ -8,6 +8,9 @@ const dist = join(root, 'dist');
 const publicFiles = [
     'index.html', '404.html', 'about/index.html', 'contact/index.html', 'privacy/index.html',
     'learn/index.html', 'learn/slope-intercept/index.html', 'learn/parabolas/index.html',
+    'learn/domain-and-range/index.html', 'learn/waves/index.html', 'explore/index.html', 'graph-lab.js',
+    'learn/coordinate-plane/index.html', 'learn/transformations/index.html', 'learn/intersections/index.html', 'learn/track-design/index.html', 'learn/circles-conics/index.html', 'learn/exponential-logarithmic/index.html', 'learn/rational-graphs/index.html', 'learn/calculus-motion/index.html', 'practice/index.html', 'classroom/index.html',
+    'practice.js', 'classroom.js',
     'styles.css', 'icon-192.png', 'icon-512.png', 'marbleslides-preview.jpg',
     'analytics.js', 'puzzles.js', 'game-storage.js', 'physics.js', 'equations.js',
     'ui.js', 'mathKeyboard.js', 'game.js', 'site.webmanifest', 'robots.txt', 'sitemap.xml',

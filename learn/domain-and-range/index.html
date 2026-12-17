@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domain and Range: Build Restricted Graphs | Marbleslides</title>
+<meta name="description" content="Calculate the domain, range and endpoints of linear and quadratic graph segments. Practice joining tracks using worked examples and exercises.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/domain-and-range/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/domain-and-range/">
+<meta property="og:title" content="Domain and Range: Build Restricted Graphs | Marbleslides">
+<meta property="og:description" content="Calculate the domain, range and endpoints of linear and quadratic graph segments. Practice joining tracks using worked examples and exercises.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Domain and Range: Build Restricted Graphs | Marbleslides">
+<meta name="twitter:description" content="Calculate the domain, range and endpoints of linear and quadratic graph segments. Practice joining tracks using worked examples and exercises.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/domain-and-range/#webpage", "url": "https://marbleslides.email/learn/domain-and-range/", "name": "Domain and Range: Build Restricted Graphs | Marbleslides", "description": "Calculate the domain, range and endpoints of linear and quadratic graph segments. Practice joining tracks using worked examples and exercises.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "Domain and Range: Build Restricted Graphs", "item": "https://marbleslides.email/learn/domain-and-range/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page">
+
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Domain and range: build restricted tracks</h1>
+<p>A graph of <code>y = -0.5x + 1</code> normally extends indefinitely in both horizontal directions. Sometimes a marble track should end at a particular point. Restricting its domain tells the game which x-values to plot.</p>
+<h2>Domain vs. range</h2>
+<p>The <strong>domain</strong> is the set of input x-values allowed. The <strong>range</strong> is the set of output y-values the graph actually reaches. In the game, braces define a condition: <code>y = -0.5x + 1 { -6 &lt;= x &lt;= 4 }</code> creates a finite segment.</p>
+<div class="worked-example"><h3>Example: a ramp ending at x = 4</h3>
+<p>Evaluate its endpoints: at x = −6, y = 4; at x = 4, y = −1. The line decreases continuously between them, so the domain is [−6, 4] and the range is [−1, 4]. Notice the range is written from least to greatest even though the track slopes downward.</p>
+<table class="math-table"><caption>Three points on the restricted ramp</caption><thead><tr><th scope="col">x</th><th scope="col">y</th></tr></thead><tbody><tr><td>−6</td><td>4</td></tr><tr><td>0</td><td>1</td></tr><tr><td>4</td><td>−1</td></tr></tbody></table>
+<a href="/?mode=zen&amp;equation=y%20%3D%20-0.5x%20%2B%201%20%7B-6%20%3C%3D%20x%20%3C%3D%204%7D">Try the restricted ramp in Zen mode</a></div>
+<h2>Join a second ramp without a gap</h2>
+<p>Suppose the first ramp ends at (4, −1). Your second ramp starts there and has slope −0.25. Substituting the joint gives −1 = −0.25(4) + b, so b = 0. Plot <code>y = -0.25x {4 &lt;= x &lt;= 8}</code> after plotting the first track.</p>
+<p>The two functions agree at x = 4, which makes the combined graph continuous at that coordinate. They have different slopes, so the track has a corner. A continuous graph is not necessarily a smooth graph, and the physics simulation may handle sharp corners differently from an actual marble.</p>
+<h2>Range of a curved segment</h2>
+<p>For <code>y = (x - 1)^2 - 3</code> on [−1, 2], the endpoint heights are 1 and −2. But the vertex at (1, −3) lies inside the interval. The minimum is therefore −3 and the maximum is 1; the range is [−3, 1]. For a quadratic, always check the vertex when it falls within the domain.</p>
+<h2>Practice</h2>
+<div class="exercise"><p><strong>1.</strong> A line is defined by <code>y = 2x + 1</code> on [−2, 3]. Find its range.</p><details><summary>Show answer</summary><p>Its endpoints have heights −3 and 7. The function increases continuously, so the range is [−3, 7].</p></details></div>
+<div class="exercise"><p><strong>2.</strong> Extend <code>y = -x + 2</code>, ending at x = 3, with a horizontal segment up to x = 7. What equation describes the extension?</p><details><summary>Show answer</summary><p>The endpoint height is −1, so use <code>y = -1 {3 &lt;= x &lt;= 7}</code>.</p></details></div>
+<div class="exercise"><p><strong>3.</strong> Find the range of <code>y = -x^2 + 4</code> on [−2, 1].</p><details><summary>Show answer</summary><p>The endpoints are 0 and 3, and the vertex at x = 0 has height 4. The range is [0, 4].</p></details></div>
+<div class="page-actions"><a class="primary-link" href="/explore/">Test domain restrictions in the graph lab</a><a class="ghost-link" href="/examples/">Equation syntax reference</a></div>
+
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

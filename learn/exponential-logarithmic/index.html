@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exponential and Logarithmic Graphs | Marbleslides</title>
+<meta name="description" content="Compare exponential growth, decay and logarithmic functions with numerical tables, inverse relationships, domains and asymptotes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/learn/exponential-logarithmic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/learn/exponential-logarithmic/">
+<meta property="og:title" content="Exponential and Logarithmic Graphs | Marbleslides">
+<meta property="og:description" content="Compare exponential growth, decay and logarithmic functions with numerical tables, inverse relationships, domains and asymptotes.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exponential and Logarithmic Graphs | Marbleslides">
+<meta name="twitter:description" content="Compare exponential growth, decay and logarithmic functions with numerical tables, inverse relationships, domains and asymptotes.">
+<meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg">
+<meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/learn/exponential-logarithmic/#webpage", "url": "https://marbleslides.email/learn/exponential-logarithmic/", "name": "Exponential and Logarithmic Graphs | Marbleslides", "description": "Compare exponential growth, decay and logarithmic functions with numerical tables, inverse relationships, domains and asymptotes.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://marbleslides.email/learn/"}, {"@type": "ListItem", "position": 3, "name": "Exponential and Logarithmic Graphs", "item": "https://marbleslides.email/learn/exponential-logarithmic/"}]}]}</script>
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body><div class="page-shell">
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<main class="content-page learning-article">
+<a class="back-link" href="/learn/">All lessons</a>
+<h1>Exponential and Logarithmic Graphs</h1>
+
+<p class="article-lead">In a straight line, equal input steps create equal output differences. In an exponential function, equal input steps create equal output ratios before vertical shifts. Logarithms reverse the exponentiation process and have very different domain restrictions.</p>
+<h2>Exponential growth and decay</h2><p>A basic exponential function is <code>y = a*b^x</code>, with b positive and b ≠ 1. For a positive a, values increase with x if b &gt; 1 and decrease if 0 &lt; b &lt; 1. The y-intercept is a because b⁰ = 1. Multiplying by the same base at each integer x-step gives a convenient prediction rule.</p>
+<table class="math-table"><caption>Compare equal x steps</caption><thead><tr><th scope="col">x</th><th scope="col">y = 2x + 1 (linear)</th><th scope="col">y = 2^x</th><th scope="col">y = (1/2)^x</th></tr></thead><tbody><tr><td>−2</td><td>−3</td><td>0.25</td><td>4</td></tr><tr><td>−1</td><td>−1</td><td>0.5</td><td>2</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>3</td><td>2</td><td>0.5</td></tr><tr><td>2</td><td>5</td><td>4</td><td>0.25</td></tr><tr><td>3</td><td>7</td><td>8</td><td>0.125</td></tr></tbody></table>
+<p>The line increases by 2 each step; 2^x doubles each step, while (1/2)^x halves. The exponential function with positive coefficient stays above zero for every real x, approaching zero on one end without crossing it.</p>
+<div class="worked-example"><h3>Example: infer an exponential from two samples</h3><p>Suppose f(0) = 2 and f(3) = 54, with f(x) = a*b^x. At x = 0, a = 2. Then 54 = 2b³, so b³ = 27 and b = 3. The equation is <code>y = 2*3^x</code>. Predict f(1) = 6, f(2) = 18. The ratio between adjacent integer inputs is 3.</p></div>
+<h2>Vertical shifts and asymptotes</h2><p>Adding a constant k shifts the graph: <code>y = 2*(0.5)^x - 2</code> approaches the horizontal line y = −2 for large positive x. At x = 0 its value is 0, not 2. The base is unchanged, but the y-intercept and horizontal asymptote move.</p>
+<p>In a marble puzzle this matters: an unrestricted exponential can have very large heights on one side. A domain restriction can keep the useful portion within the visible plane. It does not change the function's underlying formula.</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+2%2A%280.5%29%5Ex+-+2+%7B-2+%3C%3D+x+%3C%3D+8%7D">Plot this example in Zen mode</a>
+<h2>Logarithms are inverses of exponentials</h2><p>For b &gt; 0 and b ≠ 1, <code>y = log_b(x)</code> means b raised to the power y equals x. In particular log₂(8) = 3 because 2³ = 8, and log₂(1/4) = −2 because 2⁻² = 1/4. The logarithmic function has real domain x &gt; 0, crosses the x-axis at x = 1, and has a vertical asymptote at x = 0.</p>
+<p>On a graph, the inverse swaps input and output: the point (3, 8) on y = 2^x corresponds to (8, 3) on y = log₂(x). Their graphs are reflections of one another in the line y = x. The game accepts <code>log2(x)</code> for a base-two logarithm, as listed in the equation reference.</p>
+<table class="math-table"><caption>Inverse pairs</caption><thead><tr><th scope="col">Input to 2^x</th><th scope="col">Exponential output</th><th scope="col">Logarithm of output</th></tr></thead><tbody><tr><td>−2</td><td>0.25</td><td>−2</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>2</td><td>1</td></tr><tr><td>3</td><td>8</td><td>3</td></tr></tbody></table>
+<h2>Why the domain matters in the game</h2><p>Attempting to evaluate log₂(0) or log₂(−1) does not produce a real number. A graph cannot connect across those undefined locations. When designing a track, use x &gt; 0 for log₂(x), or x &gt; h for log₂(x − h). A marble travelling toward a vertical asymptote may leave the visible grid.</p>
+<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+log2%28x%29">Plot this example in Zen mode</a><h2>Test yourself</h2><div class="exercise"><p><strong>1.</strong> Find y = 3*2^x at x = 4.</p><details><summary>Show solution</summary><p>3 × 16 = 48.</p></details></div><div class="exercise"><p><strong>2.</strong> Is y = 5*(0.8)^x increasing or decreasing?</p><details><summary>Show solution</summary><p>Decreasing because the base 0.8 is between zero and one.</p></details></div><div class="exercise"><p><strong>3.</strong> Evaluate log₂(32).</p><details><summary>Show solution</summary><p>5, because 2⁵ = 32.</p></details></div><div class="exercise"><p><strong>4.</strong> Find the domain and vertical asymptote of y = log₂(x − 4).</p><details><summary>Show solution</summary><p>Domain x &gt; 4; vertical asymptote x = 4.</p></details></div><h2>Continue learning</h2><div class="page-actions"><a class="ghost-link" href="/learn/domain-and-range/">Domain and range</a><a class="ghost-link" href="/learn/rational-graphs/">Rational functions</a><a class="ghost-link" href="/practice/#exponents">Exponential practice</a></div>
+</main>
+<footer class="site-footer"><p><strong>Marbleslides</strong> <span>Graphing puzzles and math practice</span></p><nav aria-label="About and help"><a href="/practice/">Practice</a><a href="/examples/">Examples</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav></footer>
+</div></body></html>

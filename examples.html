@@ -205,6 +205,7 @@
             transition: 0.2s;
         }
 
+        .try-btn { display: inline-block; text-decoration: none; }
         .try-btn:hover {
             background: var(--primary-dark);
             transform: translateY(-1px);
@@ -311,6 +312,16 @@
                 font-size: 18px;
             }
         }
+        @media (max-width: 520px) {
+            .category-body { padding: 8px; }
+            .equation-table { table-layout: fixed; }
+            .equation-table th, .equation-table td { overflow-wrap: anywhere; padding: 6px 4px; }
+            .equation-code { font-size: 11px; padding: 4px; overflow-wrap: anywhere; max-width: 100%; }
+            .try-btn { padding: 6px; }
+            .equation-table th:last-child { width: 42px !important; }
+            .back-header { padding: 10px; gap: 8px; }
+            .back-btn { padding: 8px; }
+        }
     </style>
 </head>
 
@@ -322,12 +333,17 @@
             <h1 class="page-title">Equation Examples</h1>
         </header>
 
+        <main aria-label="Equation reference">
+        <div class="category-card category-body">
+            <p>Use these equations as starting points, then change one coefficient and observe how the shape moves. Choose Try to load an equation into the game, or use the <a href="/explore/">graph lab</a> for a controlled experiment with coefficients and values.</p>
+            <p>New to functions? Start with <a href="/learn/slope-intercept/">lines</a>, then <a href="/learn/parabolas/">parabolas</a> and <a href="/learn/domain-and-range/">domain restrictions</a>.</p>
+        </div>
         <!-- PIECEWISE FUNCTIONS - HIGHLIGHTED -->
         <div class="category-card highlight-card">
             <div class="category-header">
                 <span class="category-icon">✂️</span>
                 <div>
-                    <div class="category-title">Piecewise Functions</div>
+                    <h2 class="category-title">Piecewise Functions</h2>
                     <div class="category-subtitle">Domain-restricted equations with conditions</div>
                 </div>
             </div>
@@ -337,13 +353,13 @@
                     Use curly braces <code>{}</code> to add conditions.
                 </p>
 
-                <h4 style="font-size: 14px; color: var(--gray-700); margin-bottom: 8px;">📝 Syntax</h4>
+                <h3 style="font-size: 14px; color: var(--gray-700); margin-bottom: 8px;">📝 Syntax</h3>
                 <div class="syntax-box">
                     <span class="keyword">y</span> = <span class="variable">expression</span> {<span
                         class="condition">condition</span>}
                 </div>
 
-                <h4 style="font-size: 14px; color: var(--gray-700); margin: 16px 0 8px;">📌 Examples</h4>
+                <h3 style="font-size: 14px; color: var(--gray-700); margin: 16px 0 8px;">📌 Examples</h3>
                 <table class="equation-table">
                     <tr>
                         <th style="width: 35%;">Equation</th>
@@ -353,27 +369,27 @@
                     <tr>
                         <td><code class="equation-code">y = x {x > 0}</code></td>
                         <td>Line only for positive x</td>
-                        <td><button class="try-btn" onclick="tryEq('y = x {x > 0}')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+x+%7Bx+%3E+0%7D" aria-label="Try y = x {x &gt; 0}">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = x^2 {x >= 0}</code></td>
                         <td>Right half of parabola</td>
-                        <td><button class="try-btn" onclick="tryEq('y = x^2 {x >= 0}')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+x%5E2+%7Bx+%3E%3D+0%7D" aria-label="Try y = x^2 {x &gt;= 0}">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = x {0 < x < 5}</code></td>
                         <td>Line between x=0 and x=5</td>
-                        <td><button class="try-btn" onclick="tryEq('y = x {0 < x < 5}')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+x+%7B0+%3C+x+%3C+5%7D" aria-label="Try y = x {0 &lt; x &lt; 5}">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = sin(x) {x > 0}</code></td>
                         <td>Sine wave for positive x</td>
-                        <td><button class="try-btn" onclick="tryEq('y = sin(x) {x > 0}')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+sin%28x%29+%7Bx+%3E+0%7D" aria-label="Try y = sin(x) {x &gt; 0}">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = -x + 5 {0 < x < 5}</code></td>
                         <td>Slanted ramp segment</td>
-                        <td><button class="try-btn" onclick="tryEq('y = -x + 5 {0 < x < 5}')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+-x+%2B+5+%7B0+%3C+x+%3C+5%7D" aria-label="Try y = -x + 5 {0 &lt; x &lt; 5}">Try</a></td>
                     </tr>
                 </table>
 
@@ -382,7 +398,7 @@
                     obstacles that only exist in certain areas of the graph!
                 </div>
 
-                <h4 style="font-size: 14px; color: var(--gray-700); margin: 16px 0 8px;">🔧 Supported Operators</h4>
+                <h3 style="font-size: 14px; color: var(--gray-700); margin: 16px 0 8px;">🔧 Supported Operators</h3>
                 <table class="equation-table">
                     <tr>
                         <th>Operator</th>
@@ -423,7 +439,7 @@
             <div class="category-header">
                 <span class="category-icon">📈</span>
                 <div>
-                    <div class="category-title">Basic Functions</div>
+                    <h2 class="category-title">Basic Functions</h2>
                     <div class="category-subtitle">Lines, parabolas, and polynomials</div>
                 </div>
             </div>
@@ -437,37 +453,37 @@
                     <tr>
                         <td><code class="equation-code">y = x</code></td>
                         <td>Diagonal line through origin</td>
-                        <td><button class="try-btn" onclick="tryEq('y = x')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+x" aria-label="Try y = x">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = 2x + 1</code></td>
                         <td>Line with slope 2, y-intercept 1</td>
-                        <td><button class="try-btn" onclick="tryEq('y = 2x + 1')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+2x+%2B+1" aria-label="Try y = 2x + 1">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = x^2</code></td>
                         <td>Parabola opening upward</td>
-                        <td><button class="try-btn" onclick="tryEq('y = x^2')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+x%5E2" aria-label="Try y = x^2">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = -x^2 + 5</code></td>
                         <td>Upside-down parabola</td>
-                        <td><button class="try-btn" onclick="tryEq('y = -x^2 + 5')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+-x%5E2+%2B+5" aria-label="Try y = -x^2 + 5">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = x^3</code></td>
                         <td>Cubic curve</td>
-                        <td><button class="try-btn" onclick="tryEq('y = x^3')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+x%5E3" aria-label="Try y = x^3">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">x = 5</code></td>
                         <td>Vertical line at x=5</td>
-                        <td><button class="try-btn" onclick="tryEq('x = 5')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=x+%3D+5" aria-label="Try x = 5">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = 3</code></td>
                         <td>Horizontal line at y=3</td>
-                        <td><button class="try-btn" onclick="tryEq('y = 3')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+3" aria-label="Try y = 3">Try</a></td>
                     </tr>
                 </table>
             </div>
@@ -478,7 +494,7 @@
             <div class="category-header">
                 <span class="category-icon">🔵</span>
                 <div>
-                    <div class="category-title">Circles & Conics</div>
+                    <h2 class="category-title">Circles & Conics</h2>
                     <div class="category-subtitle">Implicit equations with x and y</div>
                 </div>
             </div>
@@ -492,22 +508,22 @@
                     <tr>
                         <td><code class="equation-code">x^2 + y^2 = 25</code></td>
                         <td>Circle, radius 5, centered at origin</td>
-                        <td><button class="try-btn" onclick="tryEq('x^2 + y^2 = 25')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=x%5E2+%2B+y%5E2+%3D+25" aria-label="Try x^2 + y^2 = 25">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">(x-2)^2 + (y-3)^2 = 9</code></td>
                         <td>Circle centered at (2, 3)</td>
-                        <td><button class="try-btn" onclick="tryEq('(x-2)^2 + (y-3)^2 = 9')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=%28x-2%29%5E2+%2B+%28y-3%29%5E2+%3D+9" aria-label="Try (x-2)^2 + (y-3)^2 = 9">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">x^2/9 + y^2/4 = 1</code></td>
                         <td>Ellipse</td>
-                        <td><button class="try-btn" onclick="tryEq('x^2/9 + y^2/4 = 1')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=x%5E2%2F9+%2B+y%5E2%2F4+%3D+1" aria-label="Try x^2/9 + y^2/4 = 1">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">x = y^2</code></td>
                         <td>Parabola opening right</td>
-                        <td><button class="try-btn" onclick="tryEq('x = y^2')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=x+%3D+y%5E2" aria-label="Try x = y^2">Try</a></td>
                     </tr>
                 </table>
             </div>
@@ -518,7 +534,7 @@
             <div class="category-header">
                 <span class="category-icon">🌊</span>
                 <div>
-                    <div class="category-title">Trigonometric Functions</div>
+                    <h2 class="category-title">Trigonometric Functions</h2>
                     <div class="category-subtitle">Sine, cosine, and tangent waves</div>
                 </div>
             </div>
@@ -532,32 +548,32 @@
                     <tr>
                         <td><code class="equation-code">y = sin(x)</code></td>
                         <td>Sine wave</td>
-                        <td><button class="try-btn" onclick="tryEq('y = sin(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+sin%28x%29" aria-label="Try y = sin(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = cos(x)</code></td>
                         <td>Cosine wave</td>
-                        <td><button class="try-btn" onclick="tryEq('y = cos(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+cos%28x%29" aria-label="Try y = cos(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = tan(x)</code></td>
                         <td>Tangent (with asymptotes)</td>
-                        <td><button class="try-btn" onclick="tryEq('y = tan(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+tan%28x%29" aria-label="Try y = tan(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = 2*sin(x)</code></td>
                         <td>Taller sine wave (amplitude 2)</td>
-                        <td><button class="try-btn" onclick="tryEq('y = 2*sin(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+2%2Asin%28x%29" aria-label="Try y = 2*sin(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = sin(2*x)</code></td>
                         <td>Compressed sine wave</td>
-                        <td><button class="try-btn" onclick="tryEq('y = sin(2*x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+sin%282%2Ax%29" aria-label="Try y = sin(2*x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = sin(x) + 2</code></td>
                         <td>Sine wave shifted up</td>
-                        <td><button class="try-btn" onclick="tryEq('y = sin(x) + 2')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+sin%28x%29+%2B+2" aria-label="Try y = sin(x) + 2">Try</a></td>
                     </tr>
                 </table>
             </div>
@@ -568,7 +584,7 @@
             <div class="category-header">
                 <span class="category-icon">🌀</span>
                 <div>
-                    <div class="category-title">Polar Equations</div>
+                    <h2 class="category-title">Polar Equations</h2>
                     <div class="category-subtitle">Spirals, roses, and more (r = f(θ))</div>
                 </div>
             </div>
@@ -585,32 +601,32 @@
                     <tr>
                         <td><code class="equation-code">r = 5</code></td>
                         <td>Circle (radius 5)</td>
-                        <td><button class="try-btn" onclick="tryEq('r = 5')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=r+%3D+5" aria-label="Try r = 5">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">r = theta</code></td>
                         <td>Spiral</td>
-                        <td><button class="try-btn" onclick="tryEq('r = theta')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=r+%3D+theta" aria-label="Try r = theta">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">r = sin(3*theta)</code></td>
                         <td>3-petal rose</td>
-                        <td><button class="try-btn" onclick="tryEq('r = sin(3*theta)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=r+%3D+sin%283%2Atheta%29" aria-label="Try r = sin(3*theta)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">r = cos(4*theta)</code></td>
                         <td>8-petal rose</td>
-                        <td><button class="try-btn" onclick="tryEq('r = cos(4*theta)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=r+%3D+cos%284%2Atheta%29" aria-label="Try r = cos(4*theta)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">r = 1 + cos(theta)</code></td>
                         <td>Cardioid (heart shape)</td>
-                        <td><button class="try-btn" onclick="tryEq('r = 1 + cos(theta)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=r+%3D+1+%2B+cos%28theta%29" aria-label="Try r = 1 + cos(theta)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">r = 2 + sin(theta)</code></td>
                         <td>Limaçon</td>
-                        <td><button class="try-btn" onclick="tryEq('r = 2 + sin(theta)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=r+%3D+2+%2B+sin%28theta%29" aria-label="Try r = 2 + sin(theta)">Try</a></td>
                     </tr>
                 </table>
             </div>
@@ -621,7 +637,7 @@
             <div class="category-header">
                 <span class="category-icon">📊</span>
                 <div>
-                    <div class="category-title">Advanced Functions</div>
+                    <h2 class="category-title">Advanced Functions</h2>
                     <div class="category-subtitle">Square roots, logs, exponentials, and more</div>
                 </div>
             </div>
@@ -635,72 +651,73 @@
                     <tr>
                         <td><code class="equation-code">y = sqrt(x)</code></td>
                         <td>Square root curve</td>
-                        <td><button class="try-btn" onclick="tryEq('y = sqrt(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+sqrt%28x%29" aria-label="Try y = sqrt(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = abs(x)</code></td>
                         <td>Absolute value (V shape)</td>
-                        <td><button class="try-btn" onclick="tryEq('y = abs(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+abs%28x%29" aria-label="Try y = abs(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = ln(x)</code></td>
                         <td>Natural logarithm</td>
-                        <td><button class="try-btn" onclick="tryEq('y = ln(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+ln%28x%29" aria-label="Try y = ln(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = log(x)</code></td>
                         <td>Logarithm base 10</td>
-                        <td><button class="try-btn" onclick="tryEq('y = log(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+log%28x%29" aria-label="Try y = log(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = e^x</code></td>
                         <td>Exponential growth</td>
-                        <td><button class="try-btn" onclick="tryEq('y = e^x')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+e%5Ex" aria-label="Try y = e^x">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = 2^x</code></td>
                         <td>Power of 2</td>
-                        <td><button class="try-btn" onclick="tryEq('y = 2^x')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+2%5Ex" aria-label="Try y = 2^x">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = floor(x)</code></td>
                         <td>Step function (floor)</td>
-                        <td><button class="try-btn" onclick="tryEq('y = floor(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+floor%28x%29" aria-label="Try y = floor(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = 1/x</code></td>
                         <td>Hyperbola</td>
-                        <td><button class="try-btn" onclick="tryEq('y = 1/x')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+1%2Fx" aria-label="Try y = 1/x">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = log_2(x)</code></td>
                         <td>Logarithm with custom base</td>
-                        <td><button class="try-btn" onclick="tryEq('y = log_2(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+log_2%28x%29" aria-label="Try y = log_2(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = clamp(x, -2, 2)</code></td>
                         <td>Limits output between two values</td>
-                        <td><button class="try-btn" onclick="tryEq('y = clamp(x, -2, 2)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+clamp%28x%2C+-2%2C+2%29" aria-label="Try y = clamp(x, -2, 2)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = max(sin(x), cos(x))</code></td>
                         <td>Upper envelope of two functions</td>
-                        <td><button class="try-btn" onclick="tryEq('y = max(sin(x), cos(x))')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+max%28sin%28x%29%2C+cos%28x%29%29" aria-label="Try y = max(sin(x), cos(x))">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = sec(x)</code></td>
                         <td>Reciprocal trigonometric function</td>
-                        <td><button class="try-btn" onclick="tryEq('y = sec(x)')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+sec%28x%29" aria-label="Try y = sec(x)">Try</a></td>
                     </tr>
                     <tr>
                         <td><code class="equation-code">y = sin(30deg) * x</code></td>
                         <td>Degree notation</td>
-                        <td><button class="try-btn" onclick="tryEq('y = sin(30deg) * x')">Try</button></td>
+                        <td><a class="try-btn" href="/?equation=y+%3D+sin%2830deg%29+%2A+x" aria-label="Try y = sin(30deg) * x">Try</a></td>
                     </tr>
                 </table>
             </div>
         </div>
 
+        </main>
         <!-- Footer -->
         <div style="text-align: center; padding: 20px; color: white; opacity: 0.8; font-size: 14px;">
             <a href="/" style="color: white;">← Back to Game</a>
@@ -715,12 +732,7 @@
         </nav>
     </footer>
 
-    <script>
-        function tryEq(equation) {
-            const query = new URLSearchParams({ equation });
-            window.location.href = '/?' + query;
-        }
-    </script>
+
 </body>
 
 </html>
