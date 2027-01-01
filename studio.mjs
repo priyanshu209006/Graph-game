@@ -12,7 +12,7 @@ const share=element('div',null,{'class':'studio-share'});share.append(element('l
 controls.append(element('label','Function family',{for:selector.id}),selector,model,fields,share);
 const canvas=element('canvas',null,{width:'720',height:'420',role:'img','aria-label':'Preview of your function and generated targets'});
 const wrap=element('div',null,{'class':'fit-table-wrap'});
-visual.append(canvas,element('p','Orange points become the solver’s targets; the blue graph will be hidden until they enter coefficients.',{'class':'graph-legend'}),wrap);
+visual.append(canvas,element('p','Orange points become the solver’s targets; the solver sees an editable starting curve instead of your selected coefficients.',{'class':'graph-legend'}),wrap);
 panel.append(controls,visual);mount.append(panel);
 let inputs=[];
 function refresh(){
