@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Marbleslides: Equation Graphing Game</title>
+<meta name="description" content="Build mathematical tracks, launch marbles and collect stars in five game modes. Includes guided slope and parabola puzzles and a daily challenge.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://marbleslides.email/play/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Marbleslides">
+<meta property="og:url" content="https://marbleslides.email/play/"><meta property="og:title" content="Play Marbleslides: Equation Graphing Game"><meta property="og:description" content="Build mathematical tracks, launch marbles and collect stars in five game modes. Includes guided slope and parabola puzzles and a daily challenge.">
+<meta property="og:image" content="https://marbleslides.email/marbleslides-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Play Marbleslides: Equation Graphing Game"><meta name="twitter:description" content="Build mathematical tracks, launch marbles and collect stars in five game modes. Includes guided slope and parabola puzzles and a daily challenge."><meta name="twitter:image" content="https://marbleslides.email/marbleslides-preview.jpg"><meta name="twitter:image:alt" content="Marbleslides gameplay showing a plotted track and stars on a coordinate grid">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://marbleslides.email/play/#webpage", "url": "https://marbleslides.email/play/", "name": "Play Marbleslides: Equation Graphing Game", "description": "Build mathematical tracks, launch marbles and collect stars in five game modes. Includes guided slope and parabola puzzles and a daily challenge.", "inLanguage": "en", "isPartOf": {"@id": "https://marbleslides.email/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Marbleslides", "item": "https://marbleslides.email/"}, {"@type": "ListItem", "position": 2, "name": "Play Marbleslides: Equation Graphing Game", "item": "https://marbleslides.email/play/"}]}, {"@type": "WebApplication", "@id": "https://marbleslides.email/play/#game", "url": "https://marbleslides.email/play/", "name": "Marbleslides Graphing Game", "applicationCategory": "EducationalApplication", "isAccessibleForFree": true}]}</script>
+<meta name="theme-color" content="#254fce">
+<meta name="google-site-verification" content="UwklznU95pLc7QUQo5GjMN2vx1DIvc0-keMHGaqIBws">
+<meta name="google-adsense-account" content="ca-pub-1498814274321759">
+<link rel="icon" href="/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="stylesheet" href="/styles.css">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="/puzzles.js"></script>
+    <script defer src="/game-storage.js"></script>
+    <script defer src="/analytics.js"></script>
+    <script defer src="/physics.js"></script>
+    <script defer src="/equations.js"></script>
+    <script defer src="/ui.js"></script>
+    <script defer src="/mathKeyboard.js"></script>
+    <script defer src="/game.js"></script>
+</head>
+
+
+<body class="game-page">
+    <div class="app-shell">
+        <header class="top-bar">
+            <a class="brand" href="/" aria-label="Marbleslides home">
+                <img src="/icon-192.png" width="34" height="34" alt="" class="logo-img">
+                <span class="brand-copy"><strong>Marbleslides</strong><span>Equation graphing game</span></span>
+            </a>
+            <nav class="top-actions" aria-label="Site navigation">
+                <a href="/" class="ghost-link">Home</a><a href="/challenges/" class="ghost-link">Challenges</a><a href="/learn/" class="ghost-link">Learn</a>
+                <a href="/examples/" class="ghost-link">Examples</a>
+                <a href="/explore/" class="ghost-link">Graph lab</a>
+            </nav>
+        </header>
+
+        <main class="game-layout" aria-label="Marbleslides interactive graph game">
+            <section class="editor-panel" aria-label="Equation editor">
+                <div class="equation-composer">
+                    <div class="section-label">
+                        <label for="equationInput">Equation</label>
+                        <span id="equationLimit">10 plot limit · 3 marbles</span>
+                    </div>
+                    <div class="equation-input-wrap">
+                        <input type="text" id="equationInput" class="eq-field" placeholder="y = -0.5x + 1" maxlength="500"
+                            autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <button id="addEquationBtn" class="btn-add" type="button">Plot</button>
+                    </div>
+                    <button id="cancelEditBtn" class="btn-cancel-edit" type="button" hidden>Cancel edit</button>
+                </div>
+                <section class="track-panel" aria-labelledby="tracksTitle">
+                    <div class="track-heading">
+                        <div class="track-title">
+                            <h2 id="tracksTitle" class="panel-heading">Plotted equations</h2>
+                            <span id="equationCount">0</span>
+                        </div>
+                        <div class="editor-tools">
+                            <button id="undoBtn" class="ghost-link" type="button" disabled>Undo</button>
+                            <button id="redoBtn" class="ghost-link" type="button" disabled>Redo</button>
+                            <button id="coordsBtn" class="ghost-link" type="button" aria-haspopup="dialog">Launch point</button>
+                        </div>
+                    </div>
+                    <div id="equationsList" class="eq-list"></div>
+                </section>
+                <section class="keyboard-box" aria-label="Math keyboard">
+                    <div id="mathKeyboardMount"></div>
+                </section>
+            </section>
+
+            <section class="play-panel" aria-label="Puzzle board">
+                <div class="graph-stage">
+                    <div id="gameCanvas" aria-label="Interactive coordinate graph"></div>
+                    <div id="gameLoadError" class="game-load-error" role="status" hidden><strong>The marble game could not load.</strong><p>Reload the page to try again, or open the <a href="/explore/">graph lab</a> to practice functions without the game libraries.</p></div>
+                    <span id="draftIndicator" class="draft-indicator" hidden>Unplotted preview</span>
+                </div>
+            </section>
+
+            <aside class="mode-panel" aria-label="Puzzle controls and game modes">
+                <div class="graph-toolbar">
+                    <div class="mission-summary">
+                        <h1 id="activeModeName">Marbleslides</h1>
+                        <p id="missionTitle">Plot equations and collect every star.</p>
+                    </div>
+                    <div class="hud-stats" aria-label="Game stats">
+                        <div class="score-chip" aria-label="Stars collected">
+                            <span class="score-dot" aria-hidden="true">★</span>
+                            <span><span id="starsCollected">0</span>/<span id="totalStars">0</span></span>
+                        </div>
+                        <div class="hud-chip timer-chip" hidden><span>Time</span><strong id="timerReadout">No timer</strong></div>
+                    </div>
+                </div>
+                <section class="play-controls" aria-label="Play this puzzle">
+                    <div class="board-actions" aria-label="Puzzle actions">
+                        <button id="launchBtn" class="btn-launch" type="button" aria-label="Launch marbles">Launch<span> marbles</span></button>
+                        <button id="resetBtn" class="ghost-link" type="button" aria-label="Reset run">Reset</button>
+                        <button id="newPuzzleBtn" class="ghost-link" type="button">New puzzle</button>
+                        <button id="hintBtn" class="ghost-link" type="button" aria-controls="hintText" hidden>Hint</button>
+                        <button id="downloadGraphBtn" class="ghost-link" type="button" aria-label="Save graph">Save graph</button>
+                    </div>
+                    <div class="board-status">
+                        <div class="board-messages">
+                            <p id="hintText" role="status" hidden></p>
+                            <div id="puzzleResult" class="puzzle-result" role="status" hidden>
+                                <span id="solveBadge" class="solve-badge" hidden>
+                                    <span class="solve-icon" aria-hidden="true">&#9733;</span>
+                                    <strong>Solved</strong>
+                                </span>
+                                <span id="resultText"></span>
+                            </div>
+                        </div>
+                        <div id="resultActions" class="result-actions" hidden>
+                            <button id="nextLessonBtn" class="ghost-link" type="button" hidden>Next lesson</button>
+                            <a id="resultPracticeLink" class="ghost-link" href="/learn/" hidden>More practice</a>
+                            <button id="resultShareBtn" class="ghost-link" type="button" hidden>Share result</button>
+                        </div>
+                    </div>
+                </section>
+                <div class="mode-controls">
+                    <section class="mode-section" aria-label="Game modes">
+                        <h2 class="panel-heading">Game modes</h2>
+                        <div class="mode-grid" id="modeGrid">
+                            <button class="mode-card" type="button" data-mode="classic"><strong>Classic</strong><span>Lines and curves</span></button>
+                            <button class="mode-card" type="button" data-mode="precision"><strong>Precision</strong><span>Smaller targets</span></button>
+                            <button class="mode-card" type="button" data-mode="blitz"><strong>Blitz</strong><span>75 seconds</span></button>
+                            <button class="mode-card" type="button" data-mode="zen"><strong>Zen</strong><span>Free play</span></button>
+                            <button class="mode-card daily" type="button" data-mode="daily"><strong>Daily</strong><span>Shared challenge</span></button>
+                        </div>
+                    </section>
+                    <section class="score-summary" aria-label="Scores">
+                        <span>Best <strong id="bestScore">0</strong></span>
+                        <span>Runs <strong id="runCount">0</strong></span>
+                        <span>Daily streak <strong id="streakCount">0</strong></span>
+                    </section>
+                    <section id="dailyControls" class="daily-actions" aria-label="Daily puzzle actions" hidden>
+                        <button id="archiveBtn" class="ghost-link" type="button" aria-haspopup="dialog">Archive</button>
+                        <button id="shareDailyBtn" class="ghost-link" type="button">Share puzzle</button>
+                    </section>
+                    <div id="zenControls" class="zen-controls" hidden>
+                        <label for="zenPattern">Star pattern</label>
+                        <select id="zenPattern"><option value="random">Shuffle</option></select>
+                    </div>
+                </div>
+            </aside>
+            <div id="feedback" class="toast" role="status"></div>
+        </main>
+
+        <noscript><p class="script-notice">Enable JavaScript to play. The <a href="/learn/">lesson guides</a> are available without it.</p></noscript>
+        <footer class="site-footer">
+            <p><strong>Marbleslides</strong> <span>Free graphing puzzles</span></p>
+            <nav aria-label="About and help">
+                <a href="#guide">Game guide</a>
+                <a href="/learn/">How to play</a>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact &amp; suggestions</a>
+                <a href="/privacy/">Privacy</a>
+            </nav>
+        </footer>
+    </div>
+
+    <section class="home-learning content-page" id="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Turn equations into marble tracks</h2>
+        <p>Marbleslides is a coordinate-geometry puzzle: build a track with an equation, launch the marbles from the blue point, and collect the stars. The track is the graph of your equation, so every coefficient changes where the marbles can travel.</p>
+        <div class="page-actions"><a class="primary-link" href="/play/?lesson=intro">Start a guided puzzle</a><a class="ghost-link" href="/explore/">Open the graph lab</a></div>
+        <h3>Try this track: a downhill line</h3>
+        <div class="worked-example">
+            <p>Suppose the stars are at (−6, 4), (−2, 2) and (4, −1). The first two points give a slope of (2 − 4)/(−2 − (−6)) = −1/2. Substitute the first point: 4 = (−1/2)(−6) + b, so b = 1.</p>
+            <p><strong>Plot <code>y = -0.5x + 1</code>.</strong> At x = 4 the equation gives y = −1, confirming the third star lies on the same track. Start the marbles above the left end and launch. If the marble misses a star, compare the actual path with your equation before changing it.</p>
+            <a href="/play/?lesson=linear.slope">Practice the ramp puzzle</a>
+        </div>
+        <h3>Pick a graphing skill to practice</h3>
+        <div class="lesson-grid">
+            <article><h3><a href="/learn/slope-intercept/">Lines &amp; slope</a></h3><p>Calculate rise over run and build a line from target coordinates.</p></article>
+            <article><h3><a href="/learn/parabolas/">Parabolas &amp; vertices</a></h3><p>Move, widen or flip a curve using vertex form.</p></article>
+            <article><h3><a href="/learn/domain-and-range/">Restricted tracks</a></h3><p>Build a ramp that ends at a chosen coordinate instead of extending forever.</p></article>
+            <article><h3><a href="/learn/waves/">Sine waves</a></h3><p>Connect amplitude, period and vertical shift to the shape of a track.</p></article>
+        </div>
+        <h3>Build your skills beyond the game</h3>
+        <div class="lesson-grid"><article><h3><a href="/practice/">36-question practice workbook</a></h3><p>Practice independently with numerical checks and worked answers.</p></article><article><h3><a href="/classroom/">Printable classroom worksheet</a></h3><p>Plan a lesson, solve a three-star ramp, design a parabola and compare track joints.</p></article><article><h3><a href="/learn/track-design/">Multi-stage track design</a></h3><p>Calculate endpoint heights, join graphs and diagnose missed stars.</p></article><article><h3><a href="/learn/">Complete learning library</a></h3><p>Explore coordinate geometry, transformations, intersections, conics, logarithms and calculus.</p></article></div>
+        <h3>What if the track is correct but the marble misses?</h3>
+        <p>Passing through the stars is a geometric condition, not a guarantee of a successful run. A marble needs to reach the track from its launch point. A rising track can slow it down and a gap can make it leave the curve. Reset the run to test the same track again; change one coefficient at a time to isolate the effect.</p>
+        <p>New to equations? Read <a href="/learn/">the learning guide</a>; for accepted equation formats and domain conditions, see <a href="/examples/">the equation reference</a>.</p>
+    </section>
+
+    <dialog id="coordsDialog" class="game-dialog" aria-labelledby="coordsTitle">
+        <h2 id="coordsTitle">Launch point</h2>
+        <p>Choose coordinates from −10 to 10. The blue marker shows where the marbles start.</p>
+        <div class="coord-row">
+            <label class="coord-box" for="startX"><span>x</span><input type="number" id="startX" value="-8" step="any" min="-10" max="10"></label>
+            <label class="coord-box" for="startY"><span>y</span><input type="number" id="startY" value="8" step="any" min="-10" max="10"></label>
+        </div>
+        <form method="dialog" class="dialog-actions"><button class="ghost-link" type="submit">Done</button></form>
+    </dialog>
+
+    <dialog id="archiveDialog" class="game-dialog" aria-labelledby="archiveTitle">
+        <h2 id="archiveTitle">Daily archive</h2>
+        <p>A new Daily puzzle starts at midnight UTC.</p>
+        <form id="archiveForm">
+            <label for="archiveDate">Puzzle date</label>
+            <input id="archiveDate" type="date" required>
+            <button class="ghost-link" type="submit">Play date</button>
+        </form>
+        <div class="dialog-actions">
+            <button id="todayBtn" class="ghost-link" type="button">Today</button>
+            <form method="dialog"><button class="ghost-link" type="submit">Close</button></form>
+        </div>
+    </dialog>
+
+    <dialog id="shareDialog" class="game-dialog" aria-labelledby="shareTitle">
+        <h2 id="shareTitle">Share the Daily puzzle</h2>
+        <label for="shareText">Share message and link</label>
+        <textarea id="shareText" rows="4" readonly></textarea>
+        <div class="dialog-actions">
+            <button id="copyShareBtn" class="ghost-link" type="button">Copy message</button>
+            <button id="nativeShareBtn" class="ghost-link" type="button" hidden>Share…</button>
+            <form method="dialog"><button class="ghost-link" type="submit">Close</button></form>
+        </div>
+        <p id="shareStatus" role="status"></p>
+    </dialog>
+</body>
+</html>

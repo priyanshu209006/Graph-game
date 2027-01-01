@@ -27,7 +27,7 @@
 
 </head>
 <body><div class="page-shell">
-<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/play/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
 <main class="content-page learning-article">
 <a class="back-link" href="/learn/">All lessons</a>
 <h1>How to Design Multi-Stage Marble Tracks</h1>
@@ -39,7 +39,7 @@
 <h3>Stage 2: a steeper exit</h3><p>The required slope from C to D is (−3 − 0)/(8 − 4) = −0.75. Substitute C: 0 = −0.75(4) + b gives b = 3. The second equation is <code>y = -0.75x + 3 {4 &lt;= x &lt;= 8}</code>. Its start point is C; at x = 8 its height is −3.</p>
 <table class="math-table"><caption>Verify waypoints before simulation</caption><thead><tr><th scope="col">x</th><th scope="col">Track 1 height</th><th scope="col">Track 2 height</th></tr></thead><tbody><tr><td>−6</td><td>5</td><td>Not plotted</td></tr><tr><td>0</td><td>2</td><td>Not plotted</td></tr><tr><td>4</td><td>0</td><td>0</td></tr><tr><td>8</td><td>Not plotted</td><td>−3</td></tr></tbody></table>
 <p>The two segments have equal height at x = 4. This gives a continuous joint with a small slope change. It is a geometric solution to the waypoint task, not a claim that the built-in game will generate this exact star layout.</p>
-<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+-0.5x+%2B+2+%7B-8+%3C%3D+x+%3C%3D+4%7D">Load stage 1 in Zen mode</a><p>After plotting it, type and plot the second equation. Inspect both endpoints and launch several times.</p></div>
+<a class="primary-link" href="/play/?mode=zen&amp;equation=y+%3D+-0.5x+%2B+2+%7B-8+%3C%3D+x+%3C%3D+4%7D">Load stage 1 in Zen mode</a><p>After plotting it, type and plot the second equation. Inspect both endpoints and launch several times.</p></div>
 <h2>Design a smooth connection</h2>
 <p>A smooth track connects both the position and the direction of motion. Suppose the first segment is y = −0.5x + 2 and ends at x = 4. Its height is 0 and slope is −0.5. A quadratic starting there can use the form <code>y = a(x - 4)^2 - 0.5(x - 4)</code>. At x = 4 both terms vanish. Its derivative at x = 4 is −0.5 regardless of a, so the slope also matches.</p>
 <p>Require the curve to pass through (8, −3): at x = 8, −3 = 16a − 2, hence a = −1/16 = −0.0625. The full expression <code>y = -0.0625(x - 4)^2 - 0.5(x - 4) {4 &lt;= x &lt;= 8}</code> bends gradually downward. This demonstrates how an additional degree of freedom lets us meet both slope and endpoint constraints.</p>

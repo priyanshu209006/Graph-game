@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build && npm run check:seo && npm run check:lab && npm run check:practice"
+  command = "npm run verify"
   publish = "dist"
 
 [[redirects]]

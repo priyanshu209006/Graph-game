@@ -124,5 +124,5 @@ function isDateKey(value) {
 }
 
 function lessonUrl(pack, puzzle) {
-    return `/?lesson=${pack.id}.${puzzle.id}`;
+    return `/play/?lesson=${pack.id}.${puzzle.id}`;
 }

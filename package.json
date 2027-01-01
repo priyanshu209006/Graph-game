@@ -10,7 +10,9 @@
     "check:lab": "node scripts/check-graph-lab.mjs",
     "check:practice": "node scripts/check-practice.mjs",
     "lint": "eslint .",
-    "preview": "node scripts/site.mjs --serve --dist"
+    "preview": "node scripts/site.mjs --serve --dist",
+    "check:challenges": "node scripts/generate-challenges.mjs --check && node scripts/check-challenges.mjs && node scripts/check-challenge-ui.mjs",
+    "verify": "npm run build && npm run check:seo && npm run check:lab && npm run check:practice && npm run check:challenges"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dist = join(root, 'dist');
 const publicFiles = [
-    'index.html', '404.html', 'about/index.html', 'contact/index.html', 'privacy/index.html',
+    'index.html', 'play/index.html', 'challenges/index.html', 'studio/index.html', 'updates/index.html', 'legacy-play.js', 'challenge-data.mjs', 'challenge-ui.mjs', 'studio.mjs', 'challenge-graph.mjs', '404.html', 'about/index.html', 'contact/index.html', 'privacy/index.html',
     'learn/index.html', 'learn/slope-intercept/index.html', 'learn/parabolas/index.html',
     'learn/domain-and-range/index.html', 'learn/waves/index.html', 'explore/index.html', 'graph-lab.js',
     'learn/coordinate-plane/index.html', 'learn/transformations/index.html', 'learn/intersections/index.html', 'learn/track-design/index.html', 'learn/circles-conics/index.html', 'learn/exponential-logarithmic/index.html', 'learn/rational-graphs/index.html', 'learn/calculus-motion/index.html', 'practice/index.html', 'classroom/index.html',
@@ -32,6 +32,7 @@ if (!process.argv.includes('--serve')) {
         '.html': 'text/html; charset=utf-8',
         '.css': 'text/css; charset=utf-8',
         '.js': 'text/javascript; charset=utf-8',
+        '.mjs': 'text/javascript; charset=utf-8',
         '.txt': 'text/plain; charset=utf-8',
         '.xml': 'application/xml; charset=utf-8',
         '.webmanifest': 'application/manifest+json',

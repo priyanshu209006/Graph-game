@@ -198,7 +198,7 @@ class Game {
         this.dailyDate = null;
         this.mode = { ...PUZZLE_MODE, mission: lesson.prompt, start: lesson.start };
         this.startNewPuzzle(true);
-        if (updateUrl) this.replacePuzzleUrl(pack ? lessonUrl(pack, lesson) : '/?lesson=intro');
+        if (updateUrl) this.replacePuzzleUrl(pack ? lessonUrl(pack, lesson) : '/play/?lesson=intro');
     }
 
     openDaily(date, updateUrl = true) {
@@ -208,7 +208,7 @@ class Game {
         this.mode = GAME_MODES.daily;
         if (updateUrl) this.dailyLinkArrival = false;
         this.startNewPuzzle(true);
-        if (updateUrl) this.replacePuzzleUrl(`/?daily=${date}`);
+        if (updateUrl) this.replacePuzzleUrl(`/play/?daily=${date}`);
     }
 
     replacePuzzleUrl(url) {
@@ -275,7 +275,7 @@ class Game {
         this.mode = nextMode;
         this.applyStartPosition();
         this.startNewPuzzle(true);
-        this.replacePuzzleUrl(modeId === 'classic' ? '/?mode=classic' : `/?mode=${modeId}`);
+        this.replacePuzzleUrl(modeId === 'classic' ? '/play/?mode=classic' : `/play/?mode=${modeId}`);
 
         if (this.mode.timer) {
             this.ui.showFeedback(`${this.mode.name} mode — ${this.mode.timer}s timer starts on launch!`, 'info');
@@ -711,7 +711,7 @@ class Game {
 
     shareDaily() {
         if (!this.dailyDate) return;
-        const url = new URL('/', location.origin);
+        const url = new URL('/play/', location.origin);
         url.search = new URLSearchParams({ daily: this.dailyDate, from: 'share' });
         const result = this.dailyResult;
         let text = `Try the Marbleslides Daily puzzle for ${this.dailyDate}.`;

@@ -109,7 +109,7 @@ for (const [route, file] of pages) {
     assert.equal(data['@context'], 'https://schema.org');
     if (route === '/') {
         for (const type of ['WebSite', 'WebApplication']) {
-            assert.equal(data['@graph'].find(node => node['@type'] === type)?.url, canonical);
+            assert.equal(data['@graph'].find(node => node['@type'] === type)?.url, type === 'WebApplication' ? origin + '/play/' : canonical);
         }
     } else {
         const trail = data['@graph'].find(node => node['@type'] === 'BreadcrumbList').itemListElement;

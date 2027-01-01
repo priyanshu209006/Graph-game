@@ -189,7 +189,7 @@
             targetFeedback.textContent = `${matched}/${f.targets.length} targets matched (±0.05 in y). ${targetPoints}.${matched === f.targets.length ? ' All targets matched!' : ''}`;
         }
         const play = $('lab-play');
-        play.href = '/?' + new URLSearchParams({ mode: 'zen', equation: eq }).toString();
+        play.href = '/play/?' + new URLSearchParams({ mode: 'zen', equation: eq }).toString();
         play.hidden = d === false;
     }
 

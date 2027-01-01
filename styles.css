@@ -814,3 +814,85 @@ button:disabled { opacity: 0.5; cursor: default; }
     .worked-example, .practice-question, .math-table { break-inside: avoid; background: white; box-shadow: none; }
     .learning-article h2, .learning-article h3 { break-after: avoid; }
 }
+
+/* Learning-first entry and independent challenge workspace. Game styles remain unchanged. */
+.platform-page{background:#f4f7fb;color:#172743}
+.platform-shell{width:min(100% - 32px,1190px);margin:auto;padding:16px 0 28px}
+.platform-nav{position:relative;padding:10px 16px;min-height:64px;background:white;border:1px solid #dbe5f1;border-radius:14px}
+.platform-nav .top-actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:flex-end}
+.platform-nav .top-actions>a:not(.primary-link){font-weight:600;text-decoration:none;font-size:14px;color:#3b4e69}
+.platform-nav .top-actions>a:not(.primary-link):hover{text-decoration:underline}
+.platform-nav .primary-link,.platform-page .primary-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;background:#254fce;color:white;border:1px solid #254fce;border-radius:9px;padding:10px 17px;font-weight:650;text-decoration:none;cursor:pointer}
+.platform-page .primary-link:hover{background:#1e3fa5}
+.secondary-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid #b6c9e5;background:#fff;border-radius:9px;padding:10px 17px;color:#234988;font-weight:650;text-decoration:none}
+.secondary-link:hover{background:#eaf0fb}
+.learning-hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:36px;padding:52px 30px 38px}
+.hero-copy{display:grid;gap:20px;max-width:640px}
+.eyebrow{color:#3664a5;font-size:13px;letter-spacing:.08em;font-weight:750;text-transform:uppercase}
+.hero-copy h1{font-size:clamp(2.3rem,5.4vw,4.35rem);line-height:1.04;letter-spacing:-.045em;max-width:700px}
+.hero-copy>p:not(.eyebrow):not(.hero-note){font-size:1.13rem;color:#4a5c76;line-height:1.65}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-note{font-size:14px;line-height:1.5;color:#53657e}
+.hero-media{background:#fff;border:1px solid #d6e2f1;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px #263f6b13}
+.hero-media img{display:block;width:100%;height:auto}
+.hero-media-caption{padding:16px 20px;display:grid;gap:5px}
+.hero-media-caption span{font-size:14px;color:#52627c}
+.path-section{padding:28px 0 38px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+.section-heading h2,.home-example h2,.community-section h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.025em;margin:0 0 8px}
+.section-heading p,.community-section p{color:#53627c;line-height:1.6}
+.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature-card{background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-height:205px;padding:22px;border:1px solid #dce5f0;border-radius:13px}
+.feature-card .tag{font-size:12px;letter-spacing:.025em;color:#356c70;font-weight:700}
+.feature-card h3{font-size:1.28rem}.feature-card h3 a{text-decoration:none}
+.feature-card p{color:#52627c;line-height:1.55;flex:1}
+.feature-card>a,.community-section a,.challenge-card a:not(.primary-link){font-weight:650;color:#254fce;text-decoration:none}
+.home-example{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:34px;background:#eaf1fd;border:1px solid #cfdef6;border-radius:16px;padding:30px}
+.home-example p,.home-example ol{line-height:1.65;color:#3b506d}
+.home-example .secondary-link{margin-top:12px}
+.example-table{background:#fff;border:1px solid #d9e3f1;border-radius:12px;padding:20px}
+.example-table table,.fit-table{border-collapse:collapse;width:100%;margin:12px 0;text-align:right}
+.example-table th,.example-table td,.fit-table td,.fit-table th{border-bottom:1px solid #e4eaf3;padding:9px;font-variant-numeric:tabular-nums}
+.example-table th,.fit-table th{color:#52627c;font-size:13px}
+.example-table code{font-size:1.15rem;font-weight:700}
+.community-section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+.community-section article{background:white;border:1px solid #dce5f0;border-radius:12px;padding:22px}
+.community-section p{margin:8px 0 14px}
+.platform-footer{margin-top:24px;padding:18px 8px;border-top:1px solid #d9e3f0;flex-wrap:wrap;gap:12px}
+.platform-page .content-page{margin-top:20px;max-width:none}
+.challenge-page h1,.studio-page h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em}
+.challenge-progress{margin:24px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.challenge-progress progress{accent-color:#254fce;min-width:120px;flex:1}
+.challenge-workspace{padding:22px;border:1px solid #cedcf0;background:#f7faff;border-radius:13px;scroll-margin-top:16px;margin:24px 0}
+.workspace-heading{margin-bottom:18px}
+.equation-form{font:650 1.15rem var(--font-mono);color:#224d99;background:#e8efff;padding:11px 15px;border-radius:9px;margin:12px 0}
+.fit-layout{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.65fr);gap:24px;align-items:start}
+.fit-controls{display:flex;flex-direction:column;gap:12px;min-width:0}
+.fit-controls label,.studio-share label{display:block;font-weight:650;font-size:14px}
+.coefficient-field{display:grid;gap:4px;margin-bottom:11px}
+.coefficient-field input,.fit-controls select,.studio-share input{width:100%;padding:10px 12px;border:1px solid #b9cae0;border-radius:8px;background:#fff;color:#172743;font:inherit}
+.coefficient-field small,.graph-legend{font-size:13px;color:#52627c}
+.fit-controls details,.challenge-card details{padding:10px 12px;background:white;border:1px solid #dbe5f2;border-radius:8px;font-size:14px;line-height:1.6}
+.fit-controls details p,.challenge-card details p{margin:8px 0 0}
+.fit-controls summary,.challenge-card summary{font-weight:650}
+.fit-feedback{margin:12px 0 0!important;line-height:1.5;font-size:14px}
+.fit-feedback.correct{color:#176c58;font-weight:700}.fit-feedback.incorrect{color:#9d2523}
+.fit-visual{min-width:0}
+.fit-visual canvas{display:block;width:100%;height:auto;border:1px solid #dbe5f2;border-radius:10px;background:white}
+.fit-table-wrap{overflow-x:auto;max-width:100%}
+.fit-table{background:#fff}
+.fit-table td,.fit-table th{white-space:nowrap;padding:8px}
+.challenge-group{scroll-margin-top:16px;margin-top:28px}
+.challenge-list{display:grid;gap:13px;margin-top:13px}
+.challenge-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:19px;border:1px solid #dce5f0;border-radius:12px;background:#fff;scroll-margin-top:18px}
+.challenge-card h3{margin:0 0 6px!important}
+.challenge-card p{color:#52627c}
+.challenge-card-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:center}
+.challenge-card-actions span{color:#176c58;font-weight:650;font-size:13px}
+.challenge-card details{grid-column:1/-1}
+.target-strip{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.target-strip code{font-size:13px;background:#edf3fd;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.studio-app{background:#f7faff;border:1px solid #dbe5f2;border-radius:12px;padding:22px;margin:20px 0}
+.studio-share{display:flex;flex-direction:column;gap:8px}
+@media(max-width:850px){.learning-hero{grid-template-columns:1fr;gap:24px;padding:38px 12px 12px}.hero-copy h1{max-width:620px}.hero-media{max-width:650px}.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-example{grid-template-columns:1fr}.fit-layout{grid-template-columns:1fr}.platform-nav{flex-wrap:wrap;justify-content:flex-start}.platform-nav .top-actions{justify-content:flex-start;gap:12px}.challenge-card{grid-template-columns:1fr}.challenge-card-actions{flex-direction:row;align-items:center;flex-wrap:wrap}}
+@media(max-width:540px){.platform-shell{width:calc(100% - 20px);padding-top:10px}.platform-nav{padding:10px}.platform-nav .top-actions{gap:9px;justify-content:flex-start}.platform-nav .top-actions>a:not(.primary-link){font-size:13px}.platform-nav .primary-link{min-height:34px;padding:7px 10px;font-size:13px}.hero-copy h1{font-size:2.65rem}.hero-actions{flex-direction:column;align-items:stretch}.learning-hero{padding:27px 6px 10px}.platform-grid,.community-section{grid-template-columns:1fr}.feature-card{min-height:auto;padding:18px}.home-example{padding:20px}.challenge-workspace,.studio-app{padding:12px}.challenge-card{padding:14px}.platform-page .content-page{padding:18px 14px}.platform-footer nav{flex-wrap:wrap}.fit-table td,.fit-table th{padding:6px;font-size:12px}}

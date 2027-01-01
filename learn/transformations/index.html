@@ -27,7 +27,7 @@
 
 </head>
 <body><div class="page-shell">
-<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
+<header class="top-bar"><a class="brand" href="/"><img src="/icon-192.png" class="logo-img" width="36" height="36" alt=""><span class="brand-copy"><strong>Marbleslides</strong></span></a><nav class="top-actions" aria-label="Site navigation"><a class="ghost-link" href="/play/">Play</a><a class="ghost-link" href="/learn/">Learn</a><a class="ghost-link" href="/explore/">Graph lab</a></nav></header>
 <main class="content-page learning-article">
 <a class="back-link" href="/learn/">All lessons</a>
 <h1>Graph Transformations and Absolute Value</h1>
@@ -39,7 +39,7 @@
 <h2>Absolute value as a V-shaped track</h2><p>The parent function |x| is the non-negative distance of x from zero. Its graph has a corner at the origin. The transformed form <code>y = a*abs(x-h)+k</code> moves the corner to (h, k). With a positive a, the two sides rise away from the corner. With negative a, the corner becomes a maximum and the sides fall away.</p>
 <p>For a positive a, the left limb has slope −a and the right limb has slope +a. Unlike a parabola, each limb has constant slope. The corner changes slope abruptly, so the marble's motion at that point is governed by the game's numerical track-contact handling rather than a smooth curve.</p>
 <div class="worked-example"><h3>Example: find an absolute-value equation from three stars</h3><p>The lowest point is (1, −3), so h = 1, k = −3. A second star at (5, 1) is 4 units right of the corner. Substitute it into <code>1 = a|5 − 1| − 3</code>. Add 3 to obtain 4 = 4a, so a = 1. The equation is <code>y = abs(x - 1) - 3</code>.</p><p>A third star at (−3, 1) is four units left of the corner. Its predicted y-value is |−3 − 1| − 3 = 1. The same height at equal horizontal distances is a symmetry check.</p>
-<a class="primary-link" href="/?mode=zen&amp;equation=y+%3D+abs%28x+-+1%29+-+3">Plot this example in Zen mode</a></div>
+<a class="primary-link" href="/play/?mode=zen&amp;equation=y+%3D+abs%28x+-+1%29+-+3">Plot this example in Zen mode</a></div>
 <h2>Horizontal scaling is different</h2>
 <p>Adding a factor inside a function changes horizontal scale. For a graph <code>y = f(bx)</code> with b positive, an original point (u, v) moves to (u/b, v). For example, y = sin(2x) repeats twice as often as sin(x), while sin(x/2) repeats half as often. A negative factor reflects the graph across the y-axis before any horizontal shift.</p>
 <p>Do not confuse moving the corner of a graph with moving all its outputs by a constant. Compare |x − 2| and |x| − 2 at x = 0: their outputs are 2 and −2 respectively. Their corners are at (2, 0) and (0, −2).</p>
